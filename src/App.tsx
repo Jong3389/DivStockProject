@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ComposedChart, Line, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { ComposedChart, Line, Bar, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Download, TrendingUp, ShieldCheck, DollarSign } from 'lucide-react';
 import './App.css';
 
@@ -128,7 +128,7 @@ export default function DividendCalculator() {
                 <input 
                   type="text" 
                   className="w-full border-gray-300 rounded-lg p-2.5 border focus:ring-blue-500"
-                  value={isPrincipalFocused ? (principal === 0 ? '' : principal.toString()) : principal.toLocaleString()}
+                  value={isPrincipalFocused ? (principal === 0 ? '0' : principal.toString()) : principal.toLocaleString()}
                   onFocus={() => setIsPrincipalFocused(true)}
                   onBlur={() => setIsPrincipalFocused(false)}
                   onChange={(e) => {
@@ -146,7 +146,7 @@ export default function DividendCalculator() {
                 <input 
                   type="text" 
                   className="w-full border-gray-300 rounded-lg p-2.5 border focus:ring-blue-500"
-                  value={isMonthlyFocused ? (monthlyAddition === 0 ? '' : monthlyAddition.toString()) : monthlyAddition.toLocaleString()}
+                  value={isMonthlyFocused ? (monthlyAddition === 0 ? '0' : monthlyAddition.toString()) : monthlyAddition.toLocaleString()}
                   onFocus={() => setIsMonthlyFocused(true)}
                   onBlur={() => setIsMonthlyFocused(false)}
                   onChange={(e) => {
@@ -169,17 +169,17 @@ export default function DividendCalculator() {
                     onChange={(e) => setIsReinvest(e.target.checked)}
                   />
                   <label htmlFor="reinvest" className="ml-3 text-sm font-medium text-gray-800 cursor-pointer">
-                    {isReinvest ? "자동 재투자 활성화됨" : "자동 재투자 비활성화됨"}
+                    {isReinvest ? "배당 재투자 활성화됨" : "배당 재투자 비활성화됨"}
                   </label>
                 </div>
               </div>
               {/* 계산 실행 버튼 (Enlarged & Full Width inside panel) */}
-              <div className="mt-auto pt-10 flex justify-center w-full center-group">
+              <div className="mt-auto pt-10 flex justify-center w-full center-group py-10 px-10">
                 <button 
                   onClick={handleCalculate}
-                  className="bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-6 px-8 rounded-xl 
+                  className="bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-xl 
                   transition-all shadow-xl shadow-blue-200 flex items-center justify-center gap-3 text-xl 
-                  hover:scale-[1.02] active:scale-[0.98]"
+                  hover:scale-[1.02] active:scale-[0.98] max-size-button"
                 >
                   시뮬레이션 계산하기
                 </button>
@@ -214,29 +214,81 @@ export default function DividendCalculator() {
 
               {/* 자산 성장 시각화 차트 */}
               <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <h2 className="text-xl font-semibold text-gray-800">자산 성장 추이</h2>
+                <div className="h-80">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <ComposedChart data={results} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+                      <defs>
+                        <linearGradient id="colorDividends" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="5%" stopColor="#10B981" stopOpacity={0.3}/>
+                          <stop offset="95%" stopColor="#10B981" stopOpacity={0}/>
+                        </linearGradient>
+                      </defs>
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F3F4F6" />
+                      <XAxis 
+                        dataKey="year" 
+                        axisLine={false} 
+                        tickLine={false} 
+                        tick={{ fill: '#9CA3AF', fontSize: 12 }}
+                        dy={10}
+                      />
+                      <YAxis 
+                        yAxisId="left" 
+                        tickFormatter={(val) => `${val.toLocaleString()}만`} 
+                        axisLine={false} 
+                        tickLine={false} 
+                        tick={{ fill: '#9CA3AF', fontSize: 12 }}
+                      />
+                      <YAxis 
+                        yAxisId="right" 
+                        orientation="right" 
+                        tickFormatter={(val) => `${val.toLocaleString()}만`} 
+                        axisLine={false} 
+                        tickLine={false} 
+                        tick={{ fill: '#9CA3AF', fontSize: 12 }}
+                      />
+                      <Tooltip 
+                        contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)' }}
+                        formatter={(value) => `${value?.toLocaleString()} 만원`} 
+                      />
+                      <Legend verticalAlign="top" height={36}/>
+                      <Area 
+                        yAxisId="left"
+                        type="monotone" 
+                        dataKey="누적배당금" 
+                        stroke="#10B981" 
+                        fillOpacity={1} 
+                        fill="url(#colorDividends)" 
+                        strokeWidth={2}
+                      />
+                      <Bar 
+                        yAxisId="right" 
+                        dataKey="당해배당금" 
+                        barSize={20} 
+                        fill="#60A5FA" 
+                        radius={[4, 4, 0, 0]} 
+                      />
+                      <Line 
+                        yAxisId="left" 
+                        type="monotone" 
+                        dataKey="총자산" 
+                        stroke="#2563EB" 
+                        strokeWidth={3} 
+                        dot={{ r: 4, fill: '#2563EB', strokeWidth: 2, stroke: '#fff' }} 
+                        activeDot={{ r: 6, strokeWidth: 0 }} 
+                      />
+                    </ComposedChart>
+                  </ResponsiveContainer>
+                </div>
                 <div className="flex justify-between items-center mb-4">
-                  <h2 className="text-xl font-semibold text-gray-800">자산 성장 추이</h2>
                   <button 
                     onClick={handleExportCSV}
-                    className="flex items-center text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 py-1.5 px-3 rounded-lg transition-colors"
+                    className="flex items-center text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 px-3 
+                    rounded-lg transition-colors max-size-button"
                   >
                     <Download className="w-4 h-4 mr-1" />
                     CSV 다운로드
                   </button>
-                </div>
-                <div className="h-80">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <ComposedChart data={results} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                      <XAxis dataKey="year" axisLine={false} tickLine={false} />
-                      <YAxis yAxisId="left" tickFormatter={(val) => `${val.toLocaleString()}만`} axisLine={false} tickLine={false} />
-                      <YAxis yAxisId="right" orientation="right" tickFormatter={(val) => `${val.toLocaleString()}만`} axisLine={false} tickLine={false} />
-                      <Tooltip formatter={(value) => `${value?.toLocaleString()} 만원`} />
-                      <Legend />
-                      <Bar yAxisId="right" dataKey="당해배당금" barSize={20} fill="#60A5FA" radius={[4, 4, 0, 0]} />
-                      <Line yAxisId="left" type="monotone" dataKey="총자산" stroke="#2563EB" strokeWidth={3} dot={{ r: 4 }} activeDot={{ r: 6 }} />
-                    </ComposedChart>
-                  </ResponsiveContainer>
                 </div>
               </div>
             </>
