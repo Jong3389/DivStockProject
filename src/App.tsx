@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ComposedChart, Line, Bar, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { Download, TrendingUp, ShieldCheck, DollarSign } from 'lucide-react';
+import { Download, TrendingUp, ShieldCheck, DollarSign, Plus, Trash2 } from 'lucide-react';
 import './App.css';
 
 /**
@@ -23,7 +23,12 @@ export default function DividendCalculator() {
   const [isPrincipalFocused, setIsPrincipalFocused] = useState(false); // 초기 투자금 필드 포커스 여부
   const [monthlyAddition, setMonthlyAddition] = useState(50); // 월 적립금 (단위: 만원)
   const [isMonthlyFocused, setIsMonthlyFocused] = useState(false); // 월 적립금 필드 포커스 여부
-  const [selectedAsset, setSelectedAsset] = useState(ASSET_DATA[0].id); // 선택된 자산 ID
+  
+  // 포트폴리오 구성 상태 관리 (Portfolio State)
+  const [portfolio, setPortfolio] = useState<{ assetId: string, weight: number }[]>([
+    { assetId: ASSET_DATA[0].id, weight: 100 }
+  ]);
+  
   const [isReinvest, setIsReinvest] = useState(true); // 배당금 재투자 여부
 
   // --- 결과 상태 관리 (Result State) ---
@@ -31,12 +36,73 @@ export default function DividendCalculator() {
   const [isCalculated, setIsCalculated] = useState(false); // 계산 수행 여부
 
   /**
+   * 포트폴리오에 자산 추가
+   */
+  const handleAddAsset = () => {
+    const remainingAssets = ASSET_DATA.filter(
+      asset => !portfolio.find(p => p.assetId === asset.id)
+    );
+    if (remainingAssets.length > 0) {
+      setPortfolio([...portfolio, { assetId: remainingAssets[0].id, weight: 0 }]);
+    }
+  };
+
+  /**
+   * 포트폴리오에서 자산 삭제
+   */
+  const handleRemoveAsset = (id: string) => {
+    if (portfolio.length > 1) {
+      setPortfolio(portfolio.filter(p => p.assetId !== id));
+    }
+  };
+
+  /**
+   * 자산별 비중 변경
+   */
+  const handleWeightChange = (id: string, weight: number) => {
+    setPortfolio(portfolio.map(p => 
+      p.assetId === id ? { ...p, weight: Math.max(0, Math.min(100, weight)) } : p
+    ));
+  };
+
+  /**
+   * 자산 종류 변경
+   */
+  const handleAssetTypeChange = (oldId: string, newId: string) => {
+    setPortfolio(portfolio.map(p => 
+      p.assetId === oldId ? { ...p, assetId: newId } : p
+    ));
+  };
+
+  /**
+   * 균등 분할
+   */
+  const handleEqualizeWeights = () => {
+    const equalWeight = Math.floor(100 / portfolio.length);
+    const newPortfolio = portfolio.map((p, index) => ({
+      ...p,
+      weight: index === portfolio.length - 1 ? 100 - (equalWeight * (portfolio.length - 1)) : equalWeight
+    }));
+    setPortfolio(newPortfolio);
+  };
+
+  // 총 비중 합계
+  const totalWeight = portfolio.reduce((sum, p) => sum + p.weight, 0);
+
+  /**
    * 시뮬레이션 실행 함수
    * '계산하기' 버튼 클릭 시 호출됨
    */
   const handleCalculate = () => {
-    const asset = ASSET_DATA.find(a => a.id === selectedAsset);
-    const annualRate = (asset?.rate || 0) / 100;
+    if (totalWeight !== 100) return;
+
+    // 가중 평균 수익률 계산
+    const weightedRate = portfolio.reduce((sum, p) => {
+      const asset = ASSET_DATA.find(a => a.id === p.assetId);
+      return sum + ((asset?.rate || 0) * (p.weight / 100));
+    }, 0);
+
+    const annualRate = weightedRate / 100;
     const monthlyRate = annualRate / 12;
 
     let currentAsset = principal;
@@ -105,21 +171,89 @@ export default function DividendCalculator() {
           <div className="w-full max-w-[400px]">
             <h2 className="text-xl font-semibold mb-6">시뮬레이션 설정</h2>
 
-            <div className="space-y-10">
-              {/* 자산 선택 드롭다운 (Asset Selection) */}
-              <div className="flex flex-col space-y-2 input-group py-4">
-                <label className="text-sm font-semibold text-gray-700">투자 자산 선택</label>
-                <select 
-                  className="w-full border-gray-300 rounded-lg p-2.5 border focus:ring-blue-500 focus:border-blue-500 bg-white"
-                  value={selectedAsset}
-                  onChange={(e) => setSelectedAsset(e.target.value)}
-                >
-                  {ASSET_DATA.map(asset => (
-                    <option key={asset.id} value={asset.id}>
-                      {asset.name} (연 {asset.rate}%)
-                    </option>
+            <div className="space-y-6">
+              {/* 포트폴리오 설정 (Portfolio Selection) */}
+              <div className="flex flex-col space-y-4 py-4">
+                <div className="flex justify-between items-center">
+                  <label className="text-sm font-semibold text-gray-700">포트폴리오 구성</label>
+                  <button 
+                    onClick={handleAddAsset}
+                    disabled={portfolio.length >= ASSET_DATA.length}
+                    className="flex items-center text-xs font-medium text-blue-600 hover:text-blue-700 disabled:text-gray-400"
+                  >
+                    <Plus className="w-3 h-3 mr-1" />
+                    자산 추가
+                  </button>
+                </div>
+                
+                <div className="flex space-y-4 input-group">
+                  {portfolio.map((item) => (
+                    <div key={item.assetId} className="bg-gray-50 p-4 rounded-lg border border-gray-100 space-y-3">
+                      <div className="flex justify-between items-center gap-2">
+                        <select 
+                          className="flex-1 border-gray-300 rounded-lg p-1.5 text-sm border 
+                          focus:ring-blue-500 focus:border-blue-500 bg-white"
+                          value={item.assetId}
+                          onChange={(e) => handleAssetTypeChange(item.assetId, e.target.value)}
+                        >
+                          {ASSET_DATA.map(asset => (
+                            <option 
+                              key={asset.id} 
+                              value={asset.id}
+                              disabled={portfolio.some(p => p.assetId === asset.id && p.assetId !== item.assetId)}
+                            >
+                              {asset.name} ({asset.rate}%)
+                            </option>
+                          ))}
+                        </select>
+                        {portfolio.length > 1 && (
+                          <button 
+                            onClick={() => handleRemoveAsset(item.assetId)}
+                            className="text-gray-400 hover:text-red-500 transition-colors"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        )}
+                      </div>
+                      
+                      <div className="flex items-center gap-4">
+                        <input 
+                          type="range"
+                          min="0"
+                          max="100"
+                          step="1"
+                          className="flex-1 h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                          value={item.weight}
+                          onChange={(e) => handleWeightChange(item.assetId, parseInt(e.target.value))}
+                        />
+                        <div className="flex items-center gap-1 w-16">
+                          <input 
+                            type="number"
+                            className="w-full border-gray-300 rounded-lg p-1 text-right text-sm border focus:ring-blue-500"
+                            value={item.weight}
+                            onChange={(e) => handleWeightChange(item.assetId, parseInt(e.target.value) || 0)}
+                          />
+                          <span className="text-xs text-gray-500">%</span>
+                        </div>
+                      </div>
+                    </div>
                   ))}
-                </select>
+                </div>
+
+                <div className="flex justify-between items-center pt-2">
+                  <div className="text-xs font-medium text-gray-500">
+                    합계: <span className={totalWeight === 100 ? "text-blue-600" : "text-red-500"}>{totalWeight}%</span>
+                  </div>
+                  <button 
+                    onClick={handleEqualizeWeights}
+                    className="text-xs font-medium text-gray-500 hover:text-gray-700 underline underline-offset-2"
+                  >
+                    균등 분할
+                  </button>
+                </div>
+                {totalWeight !== 100 && (
+                  <p className="text-[11px] text-red-500 text-center">비중 합계가 100%가 되어야 계산이 가능합니다.</p>
+                )}
               </div>
 
               {/* 초기 투자금 입력 (Initial Investment) */}
@@ -132,8 +266,6 @@ export default function DividendCalculator() {
                   onFocus={() => setIsPrincipalFocused(true)}
                   onBlur={() => setIsPrincipalFocused(false)}
                   onChange={(e) => {
-                    // 숫자 이외의 문자 제거
-                    console.log(e.target.value);
                     const val = e.target.value.replace(/[^0-9]/g, '');
                     setPrincipal(val === '' ? 0 : parseInt(val, 10));
                   }}
@@ -150,7 +282,6 @@ export default function DividendCalculator() {
                   onFocus={() => setIsMonthlyFocused(true)}
                   onBlur={() => setIsMonthlyFocused(false)}
                   onChange={(e) => {
-                    // 숫자 이외의 문자 제거
                     const val = e.target.value.replace(/[^0-9]/g, '');
                     setMonthlyAddition(val === '' ? 0 : parseInt(val, 10));
                   }}
@@ -174,10 +305,11 @@ export default function DividendCalculator() {
                 </div>
               </div>
               {/* 계산 실행 버튼 (Toss Style) */}
-              <div className="mt-auto pt-10 flex justify-center w-full center-group py-10 px-10">
+              <div className="mt-auto pt-6 flex justify-center w-full center-group py-4">
                 <button 
                   onClick={handleCalculate}
-                  className="toss-btn toss-btn-primary toss-btn-large"
+                  disabled={totalWeight !== 100}
+                  className={`toss-btn toss-btn-large ${totalWeight === 100 ? 'toss-btn-primary' : 'bg-gray-300 cursor-not-allowed'}`}
                 >
                   시뮬레이션 계산하기
                 </button>
