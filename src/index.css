@@ -1,3 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  Tailwind CSS 유틸리티 클래스 보완
+*/
+@layer utilities {
+  .py-4 {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  .py-10 {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+}
+
 /* App.css - 중앙 정렬 (양옆 여백) 및 모던 핀테크(Fintech) 스타일 */
 
 :root {
@@ -7,8 +25,70 @@
   --text-secondary: #8b95a1;
   --primary: #3182f6;
   --primary-hover: #1b64da;
+  --primary-light: #e8f3ff;
   --border: #e5e8eb;
   --input-bg: #f2f4f6;
+}
+
+/* --- Toss 스타일 버튼 디자인 --- */
+.toss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 12px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: none;
+  gap: 8px;
+}
+
+.toss-btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.toss-btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(49, 130, 246, 0.2);
+}
+
+.toss-btn-primary:active {
+  transform: scale(0.96);
+}
+
+.toss-btn-secondary {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.toss-btn-secondary:hover {
+  background-color: #d0e8ff;
+}
+
+.toss-btn-secondary:active {
+  transform: scale(0.96);
+}
+
+.toss-btn-outline {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.toss-btn-outline:hover {
+  background-color: #f9fafb;
+  color: var(--text-primary);
+  border-color: #d1d6db;
+}
+
+.toss-btn-large {
+  width: 100%;
+  padding: 18px;
+  font-size: 18px;
 }
 
 body {
@@ -21,16 +101,14 @@ body {
 }
 
 /* --- 화면 중앙 배치 (양옆 여백 적용) --- */
-.max-w-6xl {
-  /* Tailwind의 max-w-6xl 대신 직접 최대 너비를 설정하고 중앙 정렬 */
+.max-w-6xl-custom {
   max-width: 1200px;
-  width: 80%; /* 화면의 80%만 차지하게 하여 양옆에 약 10%씩 공백을 둠 */
-  margin: 0 auto; /* 좌우 마진을 auto로 설정하여 중앙 정렬 */
+  width: 80%;
+  margin: 0 auto;
 }
 
-/* 768px 이하 모바일 환경에서는 90% 이상으로 넓혀 여백을 줄임 */
 @media (max-width: 768px) {
-  .max-w-6xl {
+  .max-w-6xl-custom {
     width: 92%;
   }
 }
@@ -43,8 +121,8 @@ input[type="text"], input[type="number"], select {
   font-weight: 600;
   color: var(--text-primary);
   background-color: var(--input-bg);
-  border: 1px solid transparent !important;
-  border-radius: 12px !important;
+  border: 1px solid transparent;
+  border-radius: 12px;
   transition: all 0.2s ease-in-out;
   appearance: none;
   -webkit-appearance: none;
@@ -62,8 +140,8 @@ select {
 /* 포커스 상태 */
 input[type="number"]:focus, select:focus {
   background-color: var(--surface);
-  border-color: var(--primary) !important;
-  box-shadow: 0 0 0 4px rgba(49, 130, 246, 0.15) !important;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(49, 130, 246, 0.15);
   outline: none;
 }
 
@@ -86,7 +164,7 @@ label {
 }
 
 /* --- 2. iOS 스타일 토글 스위치 --- */
-input[type="checkbox"] {
+input[type="checkbox"].ios-toggle {
   appearance: none;
   -webkit-appearance: none;
   width: 44px;
@@ -101,7 +179,7 @@ input[type="checkbox"] {
   vertical-align: middle;
 }
 
-input[type="checkbox"]::after {
+input[type="checkbox"].ios-toggle::after {
   content: '';
   position: absolute;
   top: 2px;
@@ -114,75 +192,35 @@ input[type="checkbox"]::after {
   box-shadow: 0 2px 4px rgba(0,0,0,0.15);
 }
 
-input[type="checkbox"]:checked {
+input[type="checkbox"].ios-toggle:checked {
   background-color: var(--primary);
 }
 
-input[type="checkbox"]:checked::after {
+input[type="checkbox"].ios-toggle:checked::after {
   transform: translateX(20px);
 }
 
-input[type="checkbox"] + label {
-  margin-bottom: 0;
-  margin-left: 10px;
-  color: var(--text-primary);
-  font-size: 15px;
-  cursor: pointer;
-}
-
 /* --- 3. 카드 및 버튼 UI --- */
-.bg-white {
+.card-white {
   background-color: var(--surface);
-  border: 1px solid var(--border) !important;
-  border-radius: 20px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03) !important;
-}
-
-button {
-  border-radius: 16px !important;
-  transition: all 0.2s;
-}
-
-button:active {
-  transform: scale(0.97);
-}
-
-button.bg-blue-600 {
-  background: var(--primary);
-  box-shadow: none !important;
-}
-
-button.bg-blue-600:hover {
-  background: var(--primary-hover);
-}
-
-.bg-blue-600 {
-  background: var(--primary);
-}
-
-/* --- 4. 추천 상품 카드 --- */
-.cursor-pointer {
   border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
   border-radius: 16px;
   transition: all 0.2s;
 }
 
-.hover\:border-blue-500:hover {
-  border-color: var(--primary) !important;
-  background-color: rgba(49, 130, 246, 0.03);
-  transform: translateY(-2px);
+.btn-primary:hover {
+  background: var(--primary-hover);
 }
 
-.hover\:border-green-500:hover {
-  border-color: #22c55e !important;
-  background-color: rgba(34, 197, 94, 0.03);
-  transform: translateY(-2px);
-}
-
-.hover\:border-purple-500:hover {
-  border-color: #a855f7 !important;
-  background-color: rgba(168, 85, 247, 0.03);
-  transform: translateY(-2px);
+.btn-primary:active {
+  transform: scale(0.97);
 }
 
 /* --- 5. 차트 툴팁 --- */

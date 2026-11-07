@@ -164,7 +164,7 @@ export default function DividendCalculator() {
                   <input 
                     type="checkbox" 
                     id="reinvest"
-                    className="w-5 h-5 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer"
+                    className="ios-toggle w-5 h-5 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer"
                     checked={isReinvest}
                     onChange={(e) => setIsReinvest(e.target.checked)}
                   />
@@ -173,13 +173,11 @@ export default function DividendCalculator() {
                   </label>
                 </div>
               </div>
-              {/* 계산 실행 버튼 (Enlarged & Full Width inside panel) */}
+              {/* 계산 실행 버튼 (Toss Style) */}
               <div className="mt-auto pt-10 flex justify-center w-full center-group py-10 px-10">
                 <button 
                   onClick={handleCalculate}
-                  className="bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-xl 
-                  transition-all shadow-xl shadow-blue-200 flex items-center justify-center gap-3 text-xl 
-                  hover:scale-[1.02] active:scale-[0.98] max-size-button"
+                  className="toss-btn toss-btn-primary toss-btn-large"
                 >
                   시뮬레이션 계산하기
                 </button>
@@ -283,10 +281,9 @@ export default function DividendCalculator() {
                 <div className="flex justify-between items-center mb-4">
                   <button 
                     onClick={handleExportCSV}
-                    className="flex items-center text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 px-3 
-                    rounded-lg transition-colors max-size-button"
+                    className="toss-btn toss-btn-secondary"
                   >
-                    <Download className="w-4 h-4 mr-1" />
+                    <Download className="w-4 h-4" />
                     CSV 다운로드
                   </button>
                 </div>
