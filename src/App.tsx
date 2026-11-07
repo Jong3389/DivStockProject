@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ComposedChart, Line, Bar, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { Download, TrendingUp, ShieldCheck, DollarSign, Plus, Trash2 } from 'lucide-react';
+import { Download, TrendingUp, ShieldCheck, DollarSign, Plus, Trash2, TextAlignCenter } from 'lucide-react';
 import './App.css';
 
 /**
@@ -167,32 +167,31 @@ export default function DividendCalculator() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* 왼쪽: 시뮬레이션 설정 패널 */}
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center">
+        <div className="card-white p-8 flex flex-col items-center">
           <div className="w-full max-w-[400px]">
-            <h2 className="text-xl font-semibold mb-6">시뮬레이션 설정</h2>
+            <h2 className="text-2xl font-bold mb-8 text-gray-800">시뮬레이션 설정</h2>
 
             <div className="space-y-6">
               {/* 포트폴리오 설정 (Portfolio Selection) */}
               <div className="flex flex-col space-y-4 py-4">
-                <div className="flex justify-between items-center">
-                  <label className="text-sm font-semibold text-gray-700">포트폴리오 구성</label>
+                <div className="flex justify-between items-center mb-2">
+                  <label className="text-sm font-bold text-gray-400">포트폴리오 구성</label>
                   <button 
                     onClick={handleAddAsset}
                     disabled={portfolio.length >= ASSET_DATA.length}
-                    className="flex items-center text-xs font-medium text-blue-600 hover:text-blue-700 disabled:text-gray-400"
+                    className="toss-btn toss-btn-secondary !py-1.5 !px-3 !text-xs !font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <Plus className="w-3 h-3 mr-1" />
                     자산 추가
                   </button>
                 </div>
                 
-                <div className="flex space-y-4 input-group">
+                <div className="space-y-3 input-group">
                   {portfolio.map((item) => (
-                    <div key={item.assetId} className="bg-gray-50 p-4 rounded-lg border border-gray-100 space-y-3">
-                      <div className="flex justify-between items-center gap-2">
+                    <div key={item.assetId} className="bg-gray-50 p-4 rounded-2xl border border-gray-100 space-y-4">
+                      <div className="flex justify-between items-center gap-3">
                         <select 
-                          className="flex-1 border-gray-300 rounded-lg p-1.5 text-sm border 
-                          focus:ring-blue-500 focus:border-blue-500 bg-white"
+                          className="flex-1 text-sm font-semibold bg-white border-gray-200"
                           value={item.assetId}
                           onChange={(e) => handleAssetTypeChange(item.assetId, e.target.value)}
                         >
@@ -209,7 +208,7 @@ export default function DividendCalculator() {
                         {portfolio.length > 1 && (
                           <button 
                             onClick={() => handleRemoveAsset(item.assetId)}
-                            className="text-gray-400 hover:text-red-500 transition-colors"
+                            className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-all"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -222,46 +221,50 @@ export default function DividendCalculator() {
                           min="0"
                           max="100"
                           step="1"
-                          className="flex-1 h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                          className="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#3182f6]"
                           value={item.weight}
                           onChange={(e) => handleWeightChange(item.assetId, parseInt(e.target.value))}
                         />
-                        <div className="flex items-center gap-1 w-16">
+                        <div className="flex items-center gap-1 w-20">
                           <input 
                             type="number"
-                            className="w-full border-gray-300 rounded-lg p-1 text-right text-sm border focus:ring-blue-500"
+                            className="w-full !p-2 !text-right !text-sm !font-bold"
                             value={item.weight}
                             onChange={(e) => handleWeightChange(item.assetId, parseInt(e.target.value) || 0)}
                           />
-                          <span className="text-xs text-gray-500">%</span>
+                          <span className="text-xs font-semibold text-gray-400">%</span>
                         </div>
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="flex justify-between items-center pt-2">
-                  <div className="text-xs font-medium text-gray-500">
-                    합계: <span className={totalWeight === 100 ? "text-blue-600" : "text-red-500"}>{totalWeight}%</span>
+                <div className="flex justify-center items-center pt-2 px-1 center-group"
+                      style={{alignContent:'center'}}>
+                  <div className="text-xs font-bold text-gray-400"
+                        style={{textAlign:'center'}}>
+                    비중 합계: <span className={totalWeight === 100 ? "text-[#3182f6]" : "text-red-500"}>{totalWeight}%</span>
                   </div>
                   <button 
                     onClick={handleEqualizeWeights}
-                    className="text-xs font-medium text-gray-500 hover:text-gray-700 underline underline-offset-2"
+                    className="text-xs font-bold text-[#3182f6] hover:underline underline-offset-4"
                   >
-                    균등 분할
+                    균등하게 나누기
                   </button>
                 </div>
                 {totalWeight !== 100 && (
-                  <p className="text-[11px] text-red-500 text-center">비중 합계가 100%가 되어야 계산이 가능합니다.</p>
+                  <p className="text-[11px] text-red-500 font-medium text-center bg-red-50 py-2 rounded-lg">
+                    비중 합계가 100%가 되어야 계산이 가능합니다.
+                  </p>
                 )}
               </div>
 
               {/* 초기 투자금 입력 (Initial Investment) */}
               <div className="flex flex-col space-y-2 input-group py-4">
-                <label className="text-sm font-semibold text-gray-700">초기 투자금 (만원)</label>
+                <label className="text-sm font-bold text-gray-400">초기 투자금 (만원)</label>
                 <input 
                   type="text" 
-                  className="w-full border-gray-300 rounded-lg p-2.5 border focus:ring-blue-500"
+                  className="font-bold"
                   value={isPrincipalFocused ? (principal === 0 ? '0' : principal.toString()) : principal.toLocaleString()}
                   onFocus={() => setIsPrincipalFocused(true)}
                   onBlur={() => setIsPrincipalFocused(false)}
@@ -274,10 +277,10 @@ export default function DividendCalculator() {
 
               {/* 월 적립금 입력 (Monthly Investment) */}
               <div className="flex flex-col space-y-2 input-group py-4">
-                <label className="text-sm font-semibold text-gray-700">월 적립금 (만원)</label>
+                <label className="text-sm font-bold text-gray-400">월 적립금 (만원)</label>
                 <input 
                   type="text" 
-                  className="w-full border-gray-300 rounded-lg p-2.5 border focus:ring-blue-500"
+                  className="font-bold"
                   value={isMonthlyFocused ? (monthlyAddition === 0 ? '0' : monthlyAddition.toString()) : monthlyAddition.toLocaleString()}
                   onFocus={() => setIsMonthlyFocused(true)}
                   onBlur={() => setIsMonthlyFocused(false)}
@@ -290,16 +293,16 @@ export default function DividendCalculator() {
 
               {/* 재투자 여부 선택 (Reinvestment Selection) */}
               <div className="flex flex-col space-y-2 py-4 border-y border-gray-50 input-group">
-                <label className="text-sm font-semibold text-gray-700">배당금/이자 자동 재투자 여부</label>
-                <div className="flex items-center p-3 bg-gray-50 rounded-lg border border-gray-200 cursor-pointer hover:bg-gray-100 transition-colors reinvestment-container" onClick={() => setIsReinvest(!isReinvest)}>
+                <label className="text-sm font-bold text-gray-400">배당금/이자 자동 재투자 여부</label>
+                <div className="flex items-center p-4 bg-gray-50 rounded-2xl border border-gray-100 cursor-pointer hover:bg-gray-100 transition-all reinvestment-container" onClick={() => setIsReinvest(!isReinvest)}>
                   <input 
                     type="checkbox" 
                     id="reinvest"
-                    className="ios-toggle w-5 h-5 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer"
+                    className="ios-toggle"
                     checked={isReinvest}
                     onChange={(e) => setIsReinvest(e.target.checked)}
                   />
-                  <label htmlFor="reinvest" className="ml-3 text-sm font-medium text-gray-800 cursor-pointer">
+                  <label htmlFor="reinvest" className="ml-4 text-sm font-bold text-gray-800 cursor-pointer">
                     {isReinvest ? "배당 재투자 활성화됨" : "배당 재투자 비활성화됨"}
                   </label>
                 </div>
