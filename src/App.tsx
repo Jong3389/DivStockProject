@@ -107,7 +107,7 @@ export default function DividendCalculator() {
 
             <div className="space-y-10">
               {/* 자산 선택 드롭다운 (Asset Selection) */}
-              <div className="flex flex-col space-y-2 input-group">
+              <div className="flex flex-col space-y-2 input-group py-4">
                 <label className="text-sm font-semibold text-gray-700">투자 자산 선택</label>
                 <select 
                   className="w-full border-gray-300 rounded-lg p-2.5 border focus:ring-blue-500 focus:border-blue-500 bg-white"
@@ -123,7 +123,7 @@ export default function DividendCalculator() {
               </div>
 
               {/* 초기 투자금 입력 (Initial Investment) */}
-              <div className="flex flex-col space-y-2 input-group">
+              <div className="flex flex-col space-y-2 input-group py-4">
                 <label className="text-sm font-semibold text-gray-700">초기 투자금 (만원)</label>
                 <input 
                   type="text" 
@@ -133,6 +133,7 @@ export default function DividendCalculator() {
                   onBlur={() => setIsPrincipalFocused(false)}
                   onChange={(e) => {
                     // 숫자 이외의 문자 제거
+                    console.log(e.target.value);
                     const val = e.target.value.replace(/[^0-9]/g, '');
                     setPrincipal(val === '' ? 0 : parseInt(val, 10));
                   }}
@@ -140,7 +141,7 @@ export default function DividendCalculator() {
               </div>
 
               {/* 월 적립금 입력 (Monthly Investment) */}
-              <div className="flex flex-col space-y-2 input-group">
+              <div className="flex flex-col space-y-2 input-group py-4">
                 <label className="text-sm font-semibold text-gray-700">월 적립금 (만원)</label>
                 <input 
                   type="text" 
@@ -176,7 +177,9 @@ export default function DividendCalculator() {
               <div className="mt-auto pt-10 flex justify-center w-full center-group">
                 <button 
                   onClick={handleCalculate}
-                  className="bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-6 px-8 rounded-xl transition-all shadow-xl shadow-blue-200 flex items-center justify-center gap-3 text-xl hover:scale-[1.02] active:scale-[0.98]"
+                  className="bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-6 px-8 rounded-xl 
+                  transition-all shadow-xl shadow-blue-200 flex items-center justify-center gap-3 text-xl 
+                  hover:scale-[1.02] active:scale-[0.98]"
                 >
                   시뮬레이션 계산하기
                 </button>
