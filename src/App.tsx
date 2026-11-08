@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ComposedChart, Line, Bar, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { Download, TrendingUp, ShieldCheck, DollarSign, Plus, Trash2, TextAlignCenter } from 'lucide-react';
+import { Download, TrendingUp, ShieldCheck, DollarSign, Plus, Trash2 } from 'lucide-react';
 import './App.css';
 
 /**
@@ -158,7 +158,7 @@ export default function DividendCalculator() {
   };
 
   return (
-    <div className="p-6">
+    <div className="max-w-6xl-custom">
       {/* 헤더 섹션 */}
       <header className="">
         <h1 className="">주식 배당금 & 채권 이자 계산기</h1>
@@ -169,12 +169,11 @@ export default function DividendCalculator() {
         {/* 왼쪽: 시뮬레이션 설정 패널 */}
         <div className="card-white">
           <div className="">
-            <h2 className="">시뮬레이션 설정</h2>
-
+            <h2 className="p-6">시뮬레이션 설정</h2>
             <div className="">
               {/* 포트폴리오 설정 (Portfolio Selection) */}
-              <div className="py-4">
-                <div className="">
+              <div className="">
+                <div className="p-6">
                   <label className="">포트폴리오 구성</label>
                   <button 
                     onClick={handleAddAsset}
@@ -186,10 +185,10 @@ export default function DividendCalculator() {
                   </button>
                 </div>
                 
-                <div className="input-group">
+                <div className="p-6 profile">
                   {portfolio.map((item) => (
-                    <div key={item.assetId} className="">
-                      <div className="">
+                    <div key={item.assetId} className="pb-4">
+                      <div className="profile-select">
                         <select 
                           className=""
                           value={item.assetId}
@@ -208,7 +207,7 @@ export default function DividendCalculator() {
                         {portfolio.length > 1 && (
                           <button 
                             onClick={() => handleRemoveAsset(item.assetId)}
-                            className=""
+                            className="toss-btn toss-btn-secondary"
                           >
                             <Trash2 className="" />
                           </button>
@@ -225,21 +224,20 @@ export default function DividendCalculator() {
                           value={item.weight}
                           onChange={(e) => handleWeightChange(item.assetId, parseInt(e.target.value))}
                         />
-                        <div className="">
+                        <div className="profile-input pt-2">
                           <input 
                             type="number"
                             className=""
                             value={item.weight}
                             onChange={(e) => handleWeightChange(item.assetId, parseInt(e.target.value) || 0)}
                           />
-                          <span className="">%</span>
+                          <span className="" style={{fontSize:'24px'}}>%</span>
                         </div>
                       </div>
                     </div>
                   ))}
                 </div>
-
-                <div className="center-group"
+                <div className="center-group input-group"
                       style={{alignContent:'center'}}>
                   <div className=""
                         style={{textAlign:'center'}}>
@@ -347,7 +345,7 @@ export default function DividendCalculator() {
 
               {/* 자산 성장 시각화 차트 */}
               <div className="p-6 rounded-xl">
-                <h2 className="">자산 성장 추이</h2>
+                <h2 className="">자산 성장 그래프</h2>
                 <div className="h-80">
                   <ResponsiveContainer width="100%" height="100%">
                     <ComposedChart data={results} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
