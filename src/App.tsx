@@ -184,61 +184,62 @@ export default function DividendCalculator() {
                     자산 추가
                   </button>
                 </div>
-                
-                <div className="p-6 profile">
-                  {portfolio.map((item) => (
-                    <div key={item.assetId} className="pb-4">
-                      <div className="profile-select">
-                        <select 
-                          className=""
-                          value={item.assetId}
-                          onChange={(e) => handleAssetTypeChange(item.assetId, e.target.value)}
-                        >
-                          {ASSET_DATA.map(asset => (
-                            <option 
-                              key={asset.id} 
-                              value={asset.id}
-                              disabled={portfolio.some(p => p.assetId === asset.id && p.assetId !== item.assetId)}
-                            >
-                              {asset.name} ({asset.rate}%)
-                            </option>
-                          ))}
-                        </select>
-                        {portfolio.length > 1 && (
-                          <button 
-                            onClick={() => handleRemoveAsset(item.assetId)}
-                            className="toss-btn toss-btn-secondary"
-                          >
-                            <Trash2 className="" />
-                          </button>
-                        )}
-                      </div>
-                      
-                      <div className="">
-                        <input 
-                          type="range"
-                          min="0"
-                          max="100"
-                          step="1"
-                          className="cursor-pointer"
-                          value={item.weight}
-                          onChange={(e) => handleWeightChange(item.assetId, parseInt(e.target.value))}
-                        />
-                        <div className="profile-input pt-2">
-                          <input 
-                            type="number"
+                <div className="profile-main">
+                  <div className="p-6">
+                    {portfolio.map((item) => (
+                      <div key={item.assetId} className="pb-4 profile-item">
+                        <div className="profile-select">
+                          <select 
                             className=""
+                            value={item.assetId}
+                            onChange={(e) => handleAssetTypeChange(item.assetId, e.target.value)}
+                          >
+                            {ASSET_DATA.map(asset => (
+                              <option 
+                                key={asset.id} 
+                                value={asset.id}
+                                disabled={portfolio.some(p => p.assetId === asset.id && p.assetId !== item.assetId)}
+                              >
+                                {asset.name} ({asset.rate}%)
+                              </option>
+                            ))}
+                          </select>
+                          {portfolio.length > 1 && (
+                            <button 
+                              onClick={() => handleRemoveAsset(item.assetId)}
+                              className="toss-btn toss-btn-secondary"
+                            >
+                              <Trash2 className="" />
+                            </button>
+                          )}
+                        </div>
+                        
+                        <div className="profile-inner-item">
+                          <input 
+                            type="range"
+                            min="0"
+                            max="100"
+                            step="1"
+                            className="cursor-pointer"
                             value={item.weight}
-                            onChange={(e) => handleWeightChange(item.assetId, parseInt(e.target.value) || 0)}
+                            onChange={(e) => handleWeightChange(item.assetId, parseInt(e.target.value))}
                           />
-                          <span className="" style={{fontSize:'24px'}}>%</span>
+                          <div className="profile-input pt-2">
+                            <input 
+                              type="number"
+                              className=""
+                              value={item.weight}
+                              onChange={(e) => handleWeightChange(item.assetId, parseInt(e.target.value) || 0)}
+                            />
+                            <span className="" style={{fontSize:'24px'}}>%</span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
                 <div className="center-group input-group"
-                      style={{alignContent:'center'}}>
+                        style={{alignContent:'center'}}>
                   <div className=""
                         style={{textAlign:'center'}}>
                     비중 합계: <span className={totalWeight === 100 ? "" : ""}>{totalWeight}%</span>
@@ -255,23 +256,23 @@ export default function DividendCalculator() {
                     비중 합계가 100%가 되어야 계산이 가능합니다.
                   </p>
                 )}
-              </div>
 
-              {/* 초기 투자금 입력 (Initial Investment) */}
-              <div className="input-group py-4">
-                <label className="">초기 투자금 (만원)</label>
-                <input 
-                  type="text" 
-                  className=""
-                  value={isPrincipalFocused ? (principal === 0 ? '0' : principal.toString()) : principal.toLocaleString()}
-                  onFocus={() => setIsPrincipalFocused(true)}
-                  onBlur={() => setIsPrincipalFocused(false)}
-                  onChange={(e) => {
-                    const val = e.target.value.replace(/[^0-9]/g, '');
-                    setPrincipal(val === '' ? 0 : parseInt(val, 10));
-                  }}
-                />
-              </div>
+                {/* 초기 투자금 입력 (Initial Investment) */}
+                <div className="input-group py-4">
+                  <label className="">초기 투자금 (만원)</label>
+                  <input 
+                    type="text" 
+                    className=""
+                    value={isPrincipalFocused ? (principal === 0 ? '0' : principal.toString()) : principal.toLocaleString()}
+                    onFocus={() => setIsPrincipalFocused(true)}
+                    onBlur={() => setIsPrincipalFocused(false)}
+                    onChange={(e) => {
+                      const val = e.target.value.replace(/[^0-9]/g, '');
+                      setPrincipal(val === '' ? 0 : parseInt(val, 10));
+                    }}
+                  />
+                </div>
+                </div>
 
               {/* 월 적립금 입력 (Monthly Investment) */}
               <div className="input-group py-4">
