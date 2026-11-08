@@ -72,6 +72,7 @@ input[type="text"], input[type="number"], select {
   flex-direction: column; /* 세로 배치: select 아래에 inner-item */
   width: calc(50% - 16px); /* 한 줄에 2개 배치 (gap 고려) */
   min-width: 300px; /* 모바일 대응 */
+  padding: 0 !important;
 }
 
 .profile-inner-item{
@@ -100,6 +101,23 @@ input[type="text"], input[type="number"], select {
   display: inline-flex;
   align-items: center;
   width: 30%; /* 너비 조정 */
+}
+
+.item-center{
+  display: flex;
+  justify-content: center;
+}
+
+.flex-column{
+  flex-direction: column;
+}
+
+.text-center{
+  text-align: center;
+}
+
+.text-warning{
+  color:red;
 }
 
 /* 입력 그룹 컨테이너 너비 제한 */
@@ -192,6 +210,55 @@ input[type="checkbox"] {
 .h-80 {
   height: 320px;
   min-height: 320px;
+}
+
+/* --- 11. 추가 UI 컴포넌트: card-section --- */
+/* card-white 내부에서 논리적인 구분을 위해 사용되는 섹션 */
+.card-section {
+  padding: 24px;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.2s;
+}
+
+.card-section:last-child {
+  border-bottom: none;
+}
+
+.card-section:hover {
+  background-color: rgba(0, 0, 0, 0.01);
+}
+
+.card-section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-section-description {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.card-section-content {
+  width: 100%;
+}
+
+/* 강조용 배지 스타일 */
+.toss-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: var(--primary-light);
+  color: var(--primary);
 }
 
 @media (max-width: 768px) {

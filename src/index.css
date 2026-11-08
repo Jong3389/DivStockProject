@@ -26,6 +26,10 @@
   .pl-2{
     padding-left: 0.5rem;
   }
+  .px-4{
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
 }
 
 /* App.css - 중앙 정렬 (양옆 여백) 및 모던 핀테크(Fintech) 스타일 */

@@ -174,7 +174,7 @@ export default function DividendCalculator() {
               {/* 포트폴리오 설정 (Portfolio Selection) */}
               <div className="">
                 <div className="p-6">
-                  <label className="">포트폴리오 구성</label>
+                  <label className="px-4">포트폴리오 구성</label>
                   <button 
                     onClick={handleAddAsset}
                     disabled={portfolio.length >= ASSET_DATA.length}
@@ -184,7 +184,7 @@ export default function DividendCalculator() {
                     자산 추가
                   </button>
                 </div>
-                <div className="profile-main">
+                <div className="profile-main card-section">
                   <div className="p-6">
                     {portfolio.map((item) => (
                       <div key={item.assetId} className="pb-4 profile-item">
@@ -238,25 +238,22 @@ export default function DividendCalculator() {
                     ))}
                   </div>
                 </div>
-                <div className="center-group input-group"
-                        style={{alignContent:'center'}}>
-                  <div className=""
-                        style={{textAlign:'center'}}>
+                <div className="center-group input-group item-center pt-4 flex-column">
+                  <div className="text-center">
                     비중 합계: <span className={totalWeight === 100 ? "" : ""}>{totalWeight}%</span>
                   </div>
                   <button 
                     onClick={handleEqualizeWeights}
-                    className=""
+                    className="toss-btn toss-btn-secondary"
                   >
                     균등하게 나누기
                   </button>
-                </div>
-                {totalWeight !== 100 && (
-                  <p className="">
+                  {totalWeight !== 100 && (
+                  <p className="text-center text-warning">
                     비중 합계가 100%가 되어야 계산이 가능합니다.
                   </p>
-                )}
-
+                  )}
+                </div>
                 {/* 초기 투자금 입력 (Initial Investment) */}
                 <div className="input-group py-4">
                   <label className="">초기 투자금 (만원)</label>
