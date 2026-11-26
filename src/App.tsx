@@ -14,7 +14,7 @@ import dividendData from './assets/dividends.json';
  */
 const ASSET_DATA = Object.values(dividendData.assets).map((asset: any) => ({
   id: asset.ticker.toLowerCase(),
-  name: asset.ticker, // UI 간결함을 위해 티커만 표시하거나 필요한 경우 조합
+  name: `${asset.ticker} (${asset.name})`, // 티커와 전체 이름을 함께 표시
   rate: asset.annualYield,
   type: asset.tier.includes('BOND') ? 'bond' : 'stock',
   risk: asset.risk.toLowerCase().includes('low') ? 'low' : 
@@ -33,21 +33,27 @@ export default function DividendCalculator() {
     ASSET_DATA.length > 0 ? [{ assetId: ASSET_DATA[0].id, weight: 100 }] : []
   );
   
+  // 추가할 자산 선택 상태
+  const [selectedAssetToAdd, setSelectedAssetToAdd] = useState<string>('');
+
   const [isReinvest, setIsReinvest] = useState(true); // 배당금 재투자 여부
 
   // --- 결과 상태 관리 (Result State) ---
   const [results, setResults] = useState<any[]>([]); // 시뮬레이션 결과 데이터
   const [isCalculated, setIsCalculated] = useState(false); // 계산 수행 여부
 
+  // 아직 추가되지 않은 자산 목록
+  const remainingAssets = ASSET_DATA.filter(
+    asset => !portfolio.find(p => p.assetId === asset.id)
+  );
+
   /**
    * 포트폴리오에 자산 추가
    */
   const handleAddAsset = () => {
-    const remainingAssets = ASSET_DATA.filter(
-      asset => !portfolio.find(p => p.assetId === asset.id)
-    );
-    if (remainingAssets.length > 0) {
-      setPortfolio([...portfolio, { assetId: remainingAssets[0].id, weight: 0 }]);
+    if (selectedAssetToAdd) {
+      setPortfolio([...portfolio, { assetId: selectedAssetToAdd, weight: 0 }]);
+      setSelectedAssetToAdd(''); // 추가 후 선택 초기화
     }
   };
 
@@ -179,14 +185,27 @@ export default function DividendCalculator() {
               <div className="">
                 <div className="p-6">
                   <label className="px-4">포트폴리오 구성</label>
-                  <button 
-                    onClick={handleAddAsset}
-                    disabled={portfolio.length >= ASSET_DATA.length}
-                    className="toss-btn toss-btn-secondary"
-                  >
-                    <Plus className="" />
-                    자산 추가
-                  </button>
+                  <div className="profile-select pt-4 px-4">
+                    <select 
+                      className="toss-select"
+                      value={selectedAssetToAdd}
+                      onChange={(e) => setSelectedAssetToAdd(e.target.value)}
+                    >
+                      <option value="" disabled>추가할 자산 선택</option>
+                      {remainingAssets.map(asset => (
+                        <option key={asset.id} value={asset.id}>
+                          {asset.name} ({asset.rate}%)
+                        </option>
+                      ))}
+                    </select>
+                    <button 
+                      onClick={handleAddAsset}
+                      disabled={!selectedAssetToAdd}
+                      className="toss-btn toss-btn-secondary">
+                      <Plus className="" />
+                      추가
+                    </button>
+                  </div>
                 </div>
                 <div className="profile-main card-section">
                   <div className="p-6">

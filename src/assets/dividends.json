@@ -9,6 +9,150 @@
       "risk": "VERY_LOW",
       "annualYield": 3.62,
       "payFrequency": 12
+    },
+    "ADM": {
+      "ticker": "ADM",
+      "name": "Archer-Daniels-Midland Company",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.12,
+      "payFrequency": 4
+    },
+    "AEP": {
+      "ticker": "AEP",
+      "name": "American Electric Power Company",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.04,
+      "payFrequency": 4
+    },
+    "AGG": {
+      "ticker": "AGG",
+      "name": "iShares Core U.S. Aggregate Bon",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.11,
+      "payFrequency": 12
+    },
+    "AGNC": {
+      "ticker": "AGNC",
+      "name": "AGNC Investment Corp.",
+      "type": "EQUITY",
+      "tier": "ULTRA_HIGH_DIVIDEND",
+      "risk": "HIGH",
+      "annualYield": 17.39,
+      "payFrequency": 12
+    },
+    "ALLY": {
+      "ticker": "ALLY",
+      "name": "Ally Financial Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.64,
+      "payFrequency": 4
+    },
+    "AMCR": {
+      "ticker": "AMCR",
+      "name": "Amcor plc",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.81,
+      "payFrequency": 5
+    },
+    "AMH": {
+      "ticker": "AMH",
+      "name": "American Homes 4 Rent",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.95,
+      "payFrequency": 4
+    },
+    "AMLP": {
+      "ticker": "AMLP",
+      "name": "Alerian MLP ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 7.54,
+      "payFrequency": 4
+    },
+    "AMT": {
+      "ticker": "AMT",
+      "name": "American Tower Corporation (REI",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.88,
+      "payFrequency": 4
+    },
+    "ANGL": {
+      "ticker": "ANGL",
+      "name": "VanEck Fallen Angel High Yield ",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.91,
+      "payFrequency": 12
+    },
+    "AOM": {
+      "ticker": "AOM",
+      "name": "iShares Core 40/60 Moderate All",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.18,
+      "payFrequency": 4
+    },
+    "ARCC": {
+      "ticker": "ARCC",
+      "name": "Ares Capital Corporation",
+      "type": "EQUITY",
+      "tier": "ULTRA_HIGH_DIVIDEND",
+      "risk": "HIGH",
+      "annualYield": 10.13,
+      "payFrequency": 4
+    },
+    "ARES": {
+      "ticker": "ARES",
+      "name": "Ares Management Corporation",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.03,
+      "payFrequency": 4
+    },
+    "AU": {
+      "ticker": "AU",
+      "name": "AngloGold Ashanti PLC",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.8,
+      "payFrequency": 4
+    },
+    "AVDV": {
+      "ticker": "AVDV",
+      "name": "Avantis International Small Cap",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.3,
+      "payFrequency": 4
+    },
+    "AVIG": {
+      "ticker": "AVIG",
+      "name": "Avantis Core Fixed Income ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.43,
+      "payFrequency": 12
     }
   }
 }

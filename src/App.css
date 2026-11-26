@@ -215,7 +215,6 @@ input[type="checkbox"] {
 /* --- 11. 추가 UI 컴포넌트: card-section --- */
 /* card-white 내부에서 논리적인 구분을 위해 사용되는 섹션 */
 .card-section {
-  padding: 24px;
   border-bottom: 1px solid var(--border);
   transition: background-color 0.2s;
 }
