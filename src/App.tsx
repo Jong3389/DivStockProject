@@ -179,6 +179,26 @@ export default function DividendCalculator() {
   const finalData = results.length > 0 ? results[results.length - 1] : null;
 
   /**
+   * 포트폴리오 리스크 및 비중을 분석하여 투자 성향 반환
+   */
+  const getInvestmentType = () => {
+    if (portfolio.length === 0) return null;
+    
+    const riskScore = portfolio.reduce((sum, p) => {
+      const asset = ASSET_DATA.find(a => a.id === p.assetId);
+      // 리스크 점수: low=1, mid=2, high=3
+      const riskValue = asset?.risk === 'low' ? 1 : asset?.risk === 'mid' ? 2 : 3;
+      return sum + (riskValue * (p.weight / 100));
+    }, 0);
+
+    if (riskScore <= 1.5) return 'conservative'; // 안정형
+    if (riskScore <= 2.5) return 'balanced';     // 배당성장형
+    return 'aggressive';                         // 고배당형
+  };
+
+  const investmentType = getInvestmentType();
+
+  /**
    * 시뮬레이션 결과를 CSV 파일로 내보내기
    */
   const handleExportCSV = () => {
@@ -535,47 +555,55 @@ export default function DividendCalculator() {
                   </button>
                 </div>
               </div>
+              {/* 추천 상품 정보 섹션 */}
+              <div className="p-6 rounded-xl">
+                <h2 className="">투자 성향별 추천 상품</h2>
+                <div className="recommendation-grid">
+                  {/* 안정형 카드 */}
+                  <div className={`recommend-card ${investmentType === 'conservative' ? 'active-conservative' : ''} hover:border-blue-500 cursor-pointer`}>
+                    {investmentType === 'conservative' && <span className="toss-badge-active mb-2">나의 성향 맞춤</span>}
+                    <div className="">
+                      <ShieldCheck className="" />
+                      <h3 className="">안정형 (단기채)</h3>
+                    </div>
+                    <p className="">원금 손실을 최소화하며 달러 자산과 이자를 확보합니다.</p>
+                    <ul>
+                      <li>SGOV</li>
+                      <li>TIGER 미국달러단기채</li>
+                    </ul>
+                  </div>
+
+                  {/* 성장형 카드 */}
+                  <div className={`recommend-card ${investmentType === 'balanced' ? 'active-balanced' : ''} hover:border-green-500 cursor-pointer`}>
+                    {investmentType === 'balanced' && <span className="toss-badge-active mb-2" style={{backgroundColor: '#e6f4ea', color: '#1e8e3e'}}>나의 성향 맞춤</span>}
+                    <div className="">
+                      <TrendingUp className="" />
+                      <h3 className="">배당성장형</h3>
+                    </div>
+                    <p className="">현재 배당률은 낮지만, 장기적으로 배당금과 주가가 함께 상승합니다.</p>
+                    <ul>
+                      <li>SCHD</li>
+                      <li>TIGER 미국배당다우존스</li>
+                    </ul>
+                  </div>
+
+                  {/* 고배당형 카드 */}
+                  <div className={`recommend-card ${investmentType === 'aggressive' ? 'active-aggressive' : ''} hover:border-purple-500 cursor-pointer`}>
+                    {investmentType === 'aggressive' && <span className="toss-badge-active mb-2" style={{backgroundColor: '#f3e8ff', color: '#7e22ce'}}>나의 성향 맞춤</span>}
+                    <div className="">
+                      <DollarSign className="" />
+                      <h3 className="">고배당/현금흐름형</h3>
+                    </div>
+                    <p className="">당장의 현금흐름(제2의 월급) 창출에 목적을 둡니다.</p>
+                    <ul>
+                      <li>JEPI</li>
+                      <li>리얼티인컴(O)</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
             </>
           )}
-        </div>
-      </div>
-
-      {/* 추천 상품 정보 섹션 */}
-      <div className="p-6 rounded-xl">
-        <h2 className="">투자 성향별 추천 상품</h2>
-        <div className="">
-          {/* 안정형 카드 */}
-          <div className="hover:border-blue-500 cursor-pointer">
-            <div className="">
-              <ShieldCheck className="" />
-              <h3 className="">안정형 (단기채)</h3>
-            </div>
-            <p className="">원금 손실을 최소화하며 달러 자산과 이자를 확보합니다.</p>
-            <span className="">SGOV</span>
-            <span className="">TIGER 미국달러단기채</span>
-          </div>
-
-          {/* 성장형 카드 */}
-          <div className="hover:border-green-500 cursor-pointer">
-            <div className="">
-              <TrendingUp className="" />
-              <h3 className="">배당성장형</h3>
-            </div>
-            <p className="">현재 배당률은 낮지만, 장기적으로 배당금과 주가가 함께 상승합니다.</p>
-            <span className="">SCHD</span>
-            <span className="">TIGER 미국배당다우존스</span>
-          </div>
-
-          {/* 고배당형 카드 */}
-          <div className="hover:border-purple-500 cursor-pointer">
-            <div className="">
-              <DollarSign className="" />
-              <h3 className="">고배당/현금흐름형</h3>
-            </div>
-            <p className="">당장의 현금흐름(제2의 월급) 창출에 목적을 둡니다.</p>
-            <span className="">JEPI</span>
-            <span className="">리얼티인컴(O)</span>
-          </div>
         </div>
       </div>
     </div>
