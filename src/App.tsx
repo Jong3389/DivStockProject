@@ -27,6 +27,7 @@ export default function DividendCalculator() {
   const [isPrincipalFocused, setIsPrincipalFocused] = useState(false); // 초기 투자금 필드 포커스 여부
   const [monthlyAddition, setMonthlyAddition] = useState(50); // 월 적립금 (단위: 만원)
   const [isMonthlyFocused, setIsMonthlyFocused] = useState(false); // 월 적립금 필드 포커스 여부
+  const [duration, setDuration] = useState(10); // 투자 기간 (5~20년)
   
   // 포트폴리오 구성 상태 관리 (Portfolio State)
   const [portfolio, setPortfolio] = useState<{ assetId: string, weight: number }[]>(
@@ -146,8 +147,8 @@ export default function DividendCalculator() {
     let totalDividends = 0;
     const simulationResult = [];
 
-    // 10년 시뮬레이션 루프
-    for (let year = 1; year <= 10; year++) {
+    // 설정된 기간(duration) 동안 시뮬레이션 루프
+    for (let year = 1; year <= duration; year++) {
       let yearlyDividend = 0;
 
       // 12개월 루프
@@ -174,7 +175,7 @@ export default function DividendCalculator() {
     setIsCalculated(true);
   };
 
-  // 최종 결과 (10년차 데이터)
+  // 최종 결과 (마지막 연도 데이터)
   const finalData = results.length > 0 ? results[results.length - 1] : null;
 
   /**
@@ -380,6 +381,28 @@ export default function DividendCalculator() {
                 />
               </div>
 
+              {/* 투자 기간 설정 (Investment Duration) */}
+              <div className="input-group py-4">
+                <div className="flex justify-between items-center mb-2">
+                  <label className="">투자 기간: {duration}년</label>
+                </div>
+                <input 
+                  type="range"
+                  min="5"
+                  max="20"
+                  step="1"
+                  className="toss-range"
+                  value={duration}
+                  onChange={(e) => setDuration(parseInt(e.target.value))}
+                />
+                <div className="flex justify-between text-xs text-gray-400 px-1 mt-1">
+                  <span>5년</span>
+                  <span>10년</span>
+                  <span>15년</span>
+                  <span>20년</span>
+                </div>
+              </div>
+
               {/* 재투자 여부 선택 (Reinvestment Selection) */}
               <div className="py-4 input-group">
                 <label className="">배당금/이자 자동 재투자 여부</label>
@@ -417,18 +440,18 @@ export default function DividendCalculator() {
             <div className="rounded-xl">
               <TrendingUp className="" />
               <p className="">설정을 완료한 후 [시뮬레이션 계산하기] 버튼을 눌러주세요.</p>
-              <p className="">10년 뒤의 예상 자산 변화를 한눈에 확인할 수 있습니다.</p>
+              <p className="">{duration}년 뒤의 예상 자산 변화를 한눈에 확인할 수 있습니다.</p>
             </div>
           ) : (
             <>
               {/* 주요 지표 요약 위젯 */}
               <div className="">
                 <div className="bg-blue-600 p-6 rounded-xl">
-                  <p className="">10년 후 예상 총 자산</p>
+                  <p className="">{duration}년 후 예상 총 자산</p>
                   <h3 className="">{finalData?.총자산.toLocaleString()} 만원</h3>
                 </div>
                 <div className="p-6 rounded-xl">
-                  <p className="">10년 차 연간 수령 배당금</p>
+                  <p className="">{duration}년 차 연간 수령 배당금</p>
                   <h3 className="">{finalData?.당해배당금.toLocaleString()} 만원</h3>
                   <p className="">월 평균 {(finalData ? Math.round(finalData.당해배당금 / 12) : 0).toLocaleString()} 만원</p>
                 </div>
