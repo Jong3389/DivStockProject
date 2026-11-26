@@ -180,7 +180,7 @@ export default function DividendCalculator() {
 
       simulationResult.push({
         year: `${year}년차`,
-        총자산: Math.round(currentAsset),
+        총자산: Math.round(currentAsset + (isReinvest ? 0 : totalGrossDividends)),
         당해배당금: Math.round(yearlyGrossDividend),
         당해세금: Math.round(yearlyTax),
         당해세후배당금: Math.round(yearlyGrossDividend - yearlyTax),
@@ -579,11 +579,20 @@ export default function DividendCalculator() {
               <div className="summary-grid">
                 <div className="summary-card">
                   <p className="summary-label">총 투자원금</p>
-                  <h3 className="summary-value">{totalInvestedPrincipal.toLocaleString()} 만원</h3>
+                  {totalInvestedPrincipal < 10000 ? (
+                    <h3 className="summary-value">{totalInvestedPrincipal.toLocaleString()} 만원</h3>
+                  ) : (
+                    <h3 className="summary-value">{(Math.round(totalInvestedPrincipal/100)/100).toLocaleString()} 억</h3>
+                  )}
+                  
                 </div>
                 <div className="summary-card highlight-blue">
-                  <p className="summary-label">예상 결과</p>
-                  <h3 className="summary-value">{finalData?.총자산.toLocaleString()} 만원</h3>
+                  <p className="summary-label">총 자산</p>
+                  {finalData?.총자산 < 10000 ? (
+                    <h3 className="summary-value">{finalData?.총자산.toLocaleString()} 만원</h3>
+                  ) : (
+                    <h3 className="summary-value">{(Math.round(finalData?.총자산/100)/100).toLocaleString()} 억</h3>
+                  )}
                 </div>
                 <div className="summary-card">
                   <p className="summary-label">자산 수익률</p>
@@ -593,11 +602,20 @@ export default function DividendCalculator() {
                 </div>
                 <div className="summary-card">
                   <p className="summary-label">누적 배당소득세</p>
-                  <h3 className="summary-value" style={{ color: '#f04452' }}>{finalData?.누적세금.toLocaleString()} 만원</h3>
+                  {finalData?.누적세금 < 10000 ? (
+                    <h3 className="summary-value" style={{ color: '#f04452' }}>{finalData?.누적세금.toLocaleString()} 만원</h3>
+                  ) : (
+                    <h3 className="summary-value" style={{ color: '#f04452' }}>{(Math.round(finalData?.누적세금/100)/100).toLocaleString()} 억</h3>
+                  )}
+                  
                 </div>
                 <div className="summary-card">
                   <p className="summary-label">누적 배당금(세후)</p>
-                  <h3 className="summary-value">{finalData?.누적배당금.toLocaleString()} 만원</h3>
+                  {finalData?.누적배당금 < 10000 ? (
+                    <h3 className="summary-value">{finalData?.누적배당금.toLocaleString()} 만원</h3>
+                  ) : (
+                    <h3 className="summary-value">{(Math.round(finalData?.누적배당금/100)/100).toLocaleString()} 억</h3>
+                  )}
                 </div>
                 <div className="summary-card">
                   <p className="summary-label">연배당률</p>
@@ -627,11 +645,28 @@ export default function DividendCalculator() {
                       {results.map((row, idx) => (
                         <tr key={idx}>
                           <td>{row.year}</td>
-                          <td>{row.당해배당금.toLocaleString()} 만원</td>
-                          <td style={{ color: '#f04452' }}>-{row.당해세금.toLocaleString()} 만원</td>
-                          <td style={{ fontWeight: 'bold' }}>{row.당해세후배당금.toLocaleString()} 만원</td>
+                          {row.당해배당금 < 10000 ? (
+                            <td>{row.당해배당금.toLocaleString()} 만원</td>
+                          ) : (
+                            <td>{(Math.round(row.당해배당금/100)/100).toLocaleString()} 억</td>
+                          )}
+                          {row.당해세금 < 10000 ? (
+                            <td style={{ color: '#f04452' }}>-{row.당해세금.toLocaleString()} 만원</td>
+                          ) : (
+                            <td style={{ color: '#f04452' }}>{(Math.round(row.당해세금/100)/100).toLocaleString()} 억</td>
+                          )}
+                          {row.당해세후배당금 < 10000 ? (
+                            <td style={{ fontWeight: 'bold' }}>{row.당해세후배당금.toLocaleString()} 만원</td>
+                          ) : (
+                            <td style={{ fontWeight: 'bold' }}>{(Math.round(row.당해세후배당금/100)/100).toLocaleString()} 억</td>
+                          )}
                           <td>{Math.round(row.당해세후배당금 / 12).toLocaleString()} 만원</td>
-                          <td>{row.누적배당금.toLocaleString()} 만원</td>
+                          {row.누적배당금 < 10000 ? (
+                            <td>{row.누적배당금.toLocaleString()} 만원</td>
+                          ) : (
+                            <td>{(Math.round(row.누적배당금/100)/100).toLocaleString()} 억</td>
+                          )}
+                          
                         </tr>
                       ))}
                     </tbody>
@@ -676,7 +711,13 @@ export default function DividendCalculator() {
                       />
                       <Tooltip 
                         contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)' }}
-                        formatter={(value) => `${value?.toLocaleString()} 만원`} 
+                        formatter={(value) => {
+                          const num = Number(String(value));
+                          if(num < 10000)
+                            return `${num?.toLocaleString()}만원`;
+                          else
+                            return `${(Math.round(num/100)/100)?.toLocaleString()}억`
+                        }}
                       />
                       <Legend verticalAlign="top" height={36}/>
                       <Area 
