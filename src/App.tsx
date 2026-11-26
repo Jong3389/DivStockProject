@@ -450,7 +450,11 @@ export default function DividendCalculator() {
                               type="number"
                               className=""
                               value={item.weight}
-                              onChange={(e) => handleWeightChange(item.assetId, parseInt(e.target.value) || 0)}
+                              onChange={(e) => {
+                                const numValue = parseInt(e.target.value, 0) || 0;
+                                e.target.value = numValue.toString();
+                                handleWeightChange(item.assetId, parseInt(e.target.value) || 0)
+                              }}
                             />
                             <span className="" style={{fontSize:'24px'}}>%</span>
                           </div>
