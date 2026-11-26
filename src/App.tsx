@@ -137,6 +137,7 @@ export default function DividendCalculator() {
   const handleCalculate = () => {
     if (totalWeight !== 100) return;
 
+    const TAX_RATE = 0.154; // 배당소득세율 (15.4%)
     // 가중 평균 수익률 계산
     const weightedRate = portfolio.reduce((sum, p) => {
       const asset = ASSET_DATA.find(a => a.id === p.assetId);
@@ -152,17 +153,22 @@ export default function DividendCalculator() {
 
     // 설정된 기간(duration) 동안 시뮬레이션 루프
     for (let year = 1; year <= duration; year++) {
-      let yearlyDividend = 0;
+      let yearlyGrossDividend = 0;
+      let yearlyTax = 0;
 
       // 12개월 루프
       for (let month = 1; month <= 12; month++) {
         currentAsset += monthlyAddition;
-        const monthlyDividend = currentAsset * monthlyRate;
-        yearlyDividend += monthlyDividend;
-        totalDividends += monthlyDividend;
+        const monthlyGrossDividend = currentAsset * monthlyRate;
+        const monthlyTax = monthlyGrossDividend * TAX_RATE;
+        const monthlyNetDividend = monthlyGrossDividend - monthlyTax;
+        
+        yearlyGrossDividend += monthlyGrossDividend;
+        yearlyTax += monthlyTax;
+        totalDividends += monthlyNetDividend;
 
         if (isReinvest) {
-          currentAsset += monthlyDividend;
+          currentAsset += monthlyNetDividend; // 세후 배당금 재투자
         }
       }
 
@@ -170,7 +176,9 @@ export default function DividendCalculator() {
         year: `${year}년차`,
         총자산: Math.round(currentAsset),
         누적배당금: Math.round(totalDividends),
-        당해배당금: Math.round(yearlyDividend)
+        당해배당금: Math.round(yearlyGrossDividend),
+        당해세금: Math.round(yearlyTax),
+        당해세후배당금: Math.round(yearlyGrossDividend - yearlyTax)
       });
     }
 
@@ -206,8 +214,8 @@ export default function DividendCalculator() {
    */
   const handleExportCSV = () => {
     if (results.length === 0) return;
-    const headers = "연도,총자산(만원),당해배당금(만원),누적배당금(만원)\n";
-    const csvRows = results.map(d => `${d.year},${d.총자산},${d.당해배당금},${d.누적배당금}`);
+    const headers = "연도,총자산(만원),당해배당금(세전)(만원),배당소득세(만원),세후배당금(만원),누적배당금(세후)(만원)\n";
+    const csvRows = results.map(d => `${d.year},${d.총자산},${d.당해배당금},${d.당해세금},${d.당해세후배당금},${d.누적배당금}`);
     const blob = new Blob(["\uFEFF" + headers + csvRows.join("\n")], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -558,9 +566,13 @@ export default function DividendCalculator() {
                   <h3 className="">{finalData?.총자산.toLocaleString()} 만원</h3>
                 </div>
                 <div className="p-6 rounded-xl">
-                  <p className="">{duration}년 차 연간 수령 배당금</p>
+                  <p className="">{duration}년 차 연간 수령 배당금 (세전)</p>
                   <h3 className="">{finalData?.당해배당금.toLocaleString()} 만원</h3>
-                  <p className="">월 평균 {(finalData ? Math.round(finalData.당해배당금 / 12) : 0).toLocaleString()} 만원</p>
+                  <div className="flex flex-column gap-1 mt-1 opacity-80" style={{ fontSize: '0.9rem' }}>
+                    <span>세후: {finalData?.당해세후배당금.toLocaleString()} 만원</span>
+                    <span>세금: {finalData?.당해세금.toLocaleString()} 만원</span>
+                  </div>
+                  <p className="mt-2 font-bold">월 평균 세후 {(finalData ? Math.round(finalData.당해세후배당금 / 12) : 0).toLocaleString()} 만원</p>
                 </div>
               </div>
 
@@ -575,9 +587,11 @@ export default function DividendCalculator() {
                     <thead>
                       <tr>
                         <th>연도</th>
-                        <th>당해 배당금</th>
-                        <th>월평균 배당금</th>
-                        <th>누적 배당금</th>
+                        <th>당해 배당금(세전)</th>
+                        <th>배당소득세(15.4%)</th>
+                        <th>세후 배당금</th>
+                        <th>월평균(세후)</th>
+                        <th>누적 배당금(세후)</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -585,7 +599,9 @@ export default function DividendCalculator() {
                         <tr key={idx}>
                           <td>{row.year}</td>
                           <td>{row.당해배당금.toLocaleString()} 만원</td>
-                          <td>{Math.round(row.당해배당금 / 12).toLocaleString()} 만원</td>
+                          <td style={{ color: '#f04452' }}>-{row.당해세금.toLocaleString()} 만원</td>
+                          <td style={{ fontWeight: 'bold' }}>{row.당해세후배당금.toLocaleString()} 만원</td>
+                          <td>{Math.round(row.당해세후배당금 / 12).toLocaleString()} 만원</td>
                           <td>{row.누적배당금.toLocaleString()} 만원</td>
                         </tr>
                       ))}
@@ -672,13 +688,6 @@ export default function DividendCalculator() {
                   >
                     <Download className="w-4 h-4" />
                     CSV 다운로드
-                  </button>
-                  <button 
-                    onClick={handleExportImage}
-                    className="toss-btn toss-btn-secondary"
-                  >
-                    <Camera className="w-4 h-4" />
-                    이미지 저장
                   </button>
                 </div>
               </div>
