@@ -2,20 +2,24 @@ import { useState } from 'react';
 import { ComposedChart, Line, Bar, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Download, TrendingUp, ShieldCheck, DollarSign, Plus, Trash2 } from 'lucide-react';
 import './App.css';
+import dividendData from './assets/dividends.json';
 
 /**
- * 투자 자산 데이터 (Mock Data)
- * id: 자산 식별자
+ * 외부 JSON 데이터를 기반으로 투자 자산 데이터 생성
+ * id: 자산 식별자 (ticker)
  * name: 표시 이름
  * rate: 연간 수익률 (%)
- * type: 자산 유형 (채권/주식)
- * risk: 위험도 (낮음/중간/높음)
+ * type: 자산 유형 (bond/stock) - tier 정보를 기반으로 매핑
+ * risk: 위험도 (low/mid/high) - risk 정보를 기반으로 매핑
  */
-const ASSET_DATA = [
-  { id: 'sgov', name: 'SGOV (미국 초단기채)', rate: 5.2, type: 'bond', risk: 'low' },
-  { id: 'schd', name: 'SCHD (미국 배당성장주)', rate: 3.5, type: 'stock', risk: 'mid' },
-  { id: 'jepi', name: 'JEPI (고배당 커버드콜)', rate: 8.0, type: 'stock', risk: 'high' }
-];
+const ASSET_DATA = Object.values(dividendData.assets).map((asset: any) => ({
+  id: asset.ticker.toLowerCase(),
+  name: asset.ticker, // UI 간결함을 위해 티커만 표시하거나 필요한 경우 조합
+  rate: asset.annualYield,
+  type: asset.tier.includes('BOND') ? 'bond' : 'stock',
+  risk: asset.risk.toLowerCase().includes('low') ? 'low' : 
+        asset.risk.toLowerCase().includes('mid') ? 'mid' : 'high'
+}));
 
 export default function DividendCalculator() {
   // --- 입력 상태 관리 (Input State) ---
@@ -25,9 +29,9 @@ export default function DividendCalculator() {
   const [isMonthlyFocused, setIsMonthlyFocused] = useState(false); // 월 적립금 필드 포커스 여부
   
   // 포트폴리오 구성 상태 관리 (Portfolio State)
-  const [portfolio, setPortfolio] = useState<{ assetId: string, weight: number }[]>([
-    { assetId: ASSET_DATA[0].id, weight: 100 }
-  ]);
+  const [portfolio, setPortfolio] = useState<{ assetId: string, weight: number }[]>(
+    ASSET_DATA.length > 0 ? [{ assetId: ASSET_DATA[0].id, weight: 100 }] : []
+  );
   
   const [isReinvest, setIsReinvest] = useState(true); // 배당금 재투자 여부
 

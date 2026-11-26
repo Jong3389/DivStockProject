@@ -1,0 +1,14 @@
+{
+  "updatedAt": "2026-11-26",
+  "assets": {
+    "SGOV": {
+      "ticker": "SGOV",
+      "name": "미국 초단기 국채 통합 (SGOV/BIL/SHV/USFR/TFLO)",
+      "type": "ETF",
+      "tier": "SHORT_TERM_BOND",
+      "risk": "VERY_LOW",
+      "annualYield": 3.62,
+      "payFrequency": 12
+    }
+  }
+}
