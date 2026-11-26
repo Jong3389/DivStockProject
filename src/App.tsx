@@ -653,7 +653,8 @@ export default function DividendCalculator() {
                       <Area 
                         yAxisId="left"
                         type="monotone" 
-                        dataKey="누적배당금" 
+                        dataKey="누적배당금"
+                        name="누적 배당금"
                         stroke="#10B981" 
                         fillOpacity={1} 
                         fill="url(#colorDividends)" 
@@ -662,7 +663,8 @@ export default function DividendCalculator() {
                       />
                       <Bar 
                         yAxisId="right" 
-                        dataKey="당해배당금" 
+                        dataKey="당해세후배당금"
+                        name="세후 배당금"
                         barSize={20} 
                         fill="#60A5FA" 
                         radius={[4, 4, 0, 0]} 
@@ -671,7 +673,8 @@ export default function DividendCalculator() {
                       <Line 
                         yAxisId="left" 
                         type="monotone" 
-                        dataKey="총자산" 
+                        dataKey="총자산"
+                        name="총 자산"
                         stroke="#2563EB" 
                         strokeWidth={3} 
                         dot={{ r: 4, fill: '#2563EB', strokeWidth: 2, stroke: '#fff' }} 
