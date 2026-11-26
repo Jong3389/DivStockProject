@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { ComposedChart, Line, Bar, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { Download, TrendingUp, ShieldCheck, DollarSign, Plus, Trash2 } from 'lucide-react';
+import { Download, TrendingUp, ShieldCheck, DollarSign, Plus, Trash2, Camera, Calendar } from 'lucide-react';
 import './App.css';
 import dividendData from './assets/dividends.json';
 
@@ -22,6 +22,9 @@ const ASSET_DATA = Object.values(dividendData.assets).map((asset: any) => ({
 }));
 
 export default function DividendCalculator() {
+  // --- Refs ---
+  const chartRef = useRef<HTMLDivElement>(null); // 차트 이미지 캡처를 위한 Ref
+
   // --- 입력 상태 관리 (Input State) ---
   const [principal, setPrincipal] = useState(1000); // 초기 투자금 (단위: 만원)
   const [isPrincipalFocused, setIsPrincipalFocused] = useState(false); // 초기 투자금 필드 포커스 여부
@@ -213,6 +216,90 @@ export default function DividendCalculator() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+  };
+
+  /**
+   * 차트 이미지를 PNG 파일로 내보내기 (SVG to Canvas 변환 방식)
+   * Recharts의 모든 레이어(Area, Bar, Line)와 스타일을 보존하여 캡처합니다.
+   */
+  const handleExportImage = () => {
+    if (!chartRef.current) return;
+
+    const svgElement = chartRef.current.querySelector('svg');
+    if (!svgElement) return;
+
+    // 1. 원본 SVG의 현재 크기 및 viewBox 가져오기
+    const width = svgElement.clientWidth || svgElement.getBoundingClientRect().width;
+    const height = svgElement.clientHeight || svgElement.getBoundingClientRect().height;
+    const viewBox = svgElement.getAttribute('viewBox') || `0 0 ${width} ${height}`;
+
+    // 2. SVG 복제 및 속성 설정
+    const clonedSvg = svgElement.cloneNode(true) as SVGElement;
+    clonedSvg.setAttribute('width', width.toString());
+    clonedSvg.setAttribute('height', height.toString());
+    clonedSvg.setAttribute('viewBox', viewBox);
+    
+    // 3. 스타일 주입 (모든 레이어가 보이도록 강제 설정 및 폰트 적용)
+    const styleElement = document.createElement('style');
+    styleElement.textContent = `
+      svg { background-color: #ffffff; }
+      .recharts-cartesian-grid-horizontal line, 
+      .recharts-cartesian-grid-vertical line { stroke: #F3F4F6 !important; stroke-opacity: 1 !important; }
+      .recharts-text { fill: #9CA3AF !important; font-size: 12px !important; }
+      .recharts-area-area { fill-opacity: 0.3 !important; }
+      .recharts-bar-rectangle { fill-opacity: 1 !important; }
+      .recharts-line-curve { stroke-opacity: 1 !important; fill: none !important; }
+      .recharts-legend-item-text { color: #4e5968 !important; }
+      /* 모든 path와 rect가 보이도록 기본 스타일 보강 */
+      path, rect { vector-effect: non-scaling-stroke; }
+    `;
+    clonedSvg.insertBefore(styleElement, clonedSvg.firstChild);
+
+    // 4. SVG 데이터를 문자열로 직렬화
+    const serializer = new XMLSerializer();
+    const svgString = serializer.serializeToString(clonedSvg);
+    
+    // 5. Canvas 준비 및 고해상도 설정
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    const pixelRatio = 2; // 고해상도 고정
+    
+    canvas.width = width * pixelRatio;
+    canvas.height = height * pixelRatio;
+    
+    const img = new Image();
+    const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+
+    img.onload = () => {
+      if (ctx) {
+        // 배경색 채우기
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // 스케일 조정 및 그리기
+        ctx.scale(pixelRatio, pixelRatio);
+        ctx.drawImage(img, 0, 0);
+        
+        // 다운로드
+        const pngUrl = canvas.toDataURL('image/png');
+        const downloadLink = document.createElement('a');
+        downloadLink.href = pngUrl;
+        downloadLink.download = `투자_시뮬레이션_결과_${new Date().toLocaleDateString()}.png`;
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+        
+        URL.revokeObjectURL(url);
+      }
+    };
+    
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      alert('이미지 저장 중 오류가 발생했습니다.');
+    };
+
+    img.src = url;
   };
 
   return (
@@ -477,10 +564,40 @@ export default function DividendCalculator() {
                 </div>
               </div>
 
+              {/* 연도별 배당금 요약 테이블 */}
+              <div className="p-6 rounded-xl mb-6">
+                <h2 className="toss-table-title">
+                  <Calendar className="w-5 h-5 text-blue-500" />
+                  연도별 예상 배당금 요약
+                </h2>
+                <div className="toss-table-wrapper">
+                  <table className="toss-table">
+                    <thead>
+                      <tr>
+                        <th>연도</th>
+                        <th>당해 배당금</th>
+                        <th>월평균 배당금</th>
+                        <th>누적 배당금</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {results.map((row, idx) => (
+                        <tr key={idx}>
+                          <td>{row.year}</td>
+                          <td>{row.당해배당금.toLocaleString()} 만원</td>
+                          <td>{Math.round(row.당해배당금 / 12).toLocaleString()} 만원</td>
+                          <td>{row.누적배당금.toLocaleString()} 만원</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
               {/* 자산 성장 시각화 차트 */}
               <div className="p-6 rounded-xl">
                 <h2 className="">자산 성장 그래프</h2>
-                <div className="h-80">
+                <div className="h-80" ref={chartRef}>
                   <ResponsiveContainer width="100%" height="100%">
                     <ComposedChart data={results} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
                       <defs>
@@ -525,6 +642,7 @@ export default function DividendCalculator() {
                         fillOpacity={1} 
                         fill="url(#colorDividends)" 
                         strokeWidth={2}
+                        isAnimationActive={false}
                       />
                       <Bar 
                         yAxisId="right" 
@@ -532,6 +650,7 @@ export default function DividendCalculator() {
                         barSize={20} 
                         fill="#60A5FA" 
                         radius={[4, 4, 0, 0]} 
+                        isAnimationActive={false}
                       />
                       <Line 
                         yAxisId="left" 
@@ -541,17 +660,25 @@ export default function DividendCalculator() {
                         strokeWidth={3} 
                         dot={{ r: 4, fill: '#2563EB', strokeWidth: 2, stroke: '#fff' }} 
                         activeDot={{ r: 6, strokeWidth: 0 }} 
+                        isAnimationActive={false}
                       />
                     </ComposedChart>
                   </ResponsiveContainer>
                 </div>
-                <div className="">
+                <div className="flex gap-2 mt-4">
                   <button 
                     onClick={handleExportCSV}
                     className="toss-btn toss-btn-secondary"
                   >
-                    <Download className="" />
+                    <Download className="w-4 h-4" />
                     CSV 다운로드
+                  </button>
+                  <button 
+                    onClick={handleExportImage}
+                    className="toss-btn toss-btn-secondary"
+                  >
+                    <Camera className="w-4 h-4" />
+                    이미지 저장
                   </button>
                 </div>
               </div>
@@ -561,7 +688,7 @@ export default function DividendCalculator() {
                 <div className="recommendation-grid">
                   {/* 안정형 카드 */}
                   <div className={`recommend-card ${investmentType === 'conservative' ? 'active-conservative' : ''} hover:border-blue-500 cursor-pointer`}>
-                    {investmentType === 'conservative' && <span className="toss-badge-active mb-2">나의 성향 맞춤</span>}
+                    {investmentType === 'conservative' && <span className="toss-badge-active mb-2">나의 성향</span>}
                     <div className="">
                       <ShieldCheck className="" />
                       <h3 className="">안정형 (단기채)</h3>
@@ -575,7 +702,7 @@ export default function DividendCalculator() {
 
                   {/* 성장형 카드 */}
                   <div className={`recommend-card ${investmentType === 'balanced' ? 'active-balanced' : ''} hover:border-green-500 cursor-pointer`}>
-                    {investmentType === 'balanced' && <span className="toss-badge-active mb-2" style={{backgroundColor: '#e6f4ea', color: '#1e8e3e'}}>나의 성향 맞춤</span>}
+                    {investmentType === 'balanced' && <span className="toss-badge-active mb-2" style={{backgroundColor: '#e6f4ea', color: '#1e8e3e'}}>나의 성향</span>}
                     <div className="">
                       <TrendingUp className="" />
                       <h3 className="">배당성장형</h3>
@@ -589,7 +716,7 @@ export default function DividendCalculator() {
 
                   {/* 고배당형 카드 */}
                   <div className={`recommend-card ${investmentType === 'aggressive' ? 'active-aggressive' : ''} hover:border-purple-500 cursor-pointer`}>
-                    {investmentType === 'aggressive' && <span className="toss-badge-active mb-2" style={{backgroundColor: '#f3e8ff', color: '#7e22ce'}}>나의 성향 맞춤</span>}
+                    {investmentType === 'aggressive' && <span className="toss-badge-active mb-2" style={{backgroundColor: '#f3e8ff', color: '#7e22ce'}}>나의 성향</span>}
                     <div className="">
                       <DollarSign className="" />
                       <h3 className="">고배당/현금흐름형</h3>
