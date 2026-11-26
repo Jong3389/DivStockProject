@@ -35,6 +35,8 @@ export default function DividendCalculator() {
   
   // 추가할 자산 선택 상태
   const [selectedAssetToAdd, setSelectedAssetToAdd] = useState<string>('');
+  // 자산 검색어 상태
+  const [searchTerm, setSearchTerm] = useState<string>('');
 
   // 배당 수익률 필터 상태 (리스크 구간별)
   const [yieldFilters, setYieldFilters] = useState({
@@ -54,6 +56,9 @@ export default function DividendCalculator() {
     // 이미 포트폴리오에 있는 자산 제외
     if (portfolio.find(p => p.assetId === asset.id)) return false;
 
+    // 검색어 필터링 (티커 또는 이름에 포함된 경우)
+    if (searchTerm && !asset.name.toLowerCase().includes(searchTerm.toLowerCase())) return false;
+
     // 수익률 기준 필터링
     if (asset.rate < 5) return yieldFilters.general;
     else if (asset.rate < 10) return yieldFilters.high;
@@ -67,6 +72,7 @@ export default function DividendCalculator() {
     if (selectedAssetToAdd) {
       setPortfolio([...portfolio, { assetId: selectedAssetToAdd, weight: 0 }]);
       setSelectedAssetToAdd(''); // 추가 후 선택 초기화
+      setSearchTerm(''); // 검색어 초기화
     }
   };
 
@@ -238,26 +244,37 @@ export default function DividendCalculator() {
                     </label>
                   </div>
 
-                  <div className="profile-select pt-4 px-4">
-                    <select 
-                      className="toss-select"
-                      value={selectedAssetToAdd}
-                      onChange={(e) => setSelectedAssetToAdd(e.target.value)}
-                    >
-                      <option value="" disabled>추가할 자산 선택</option>
-                      {remainingAssets.map(asset => (
-                        <option key={asset.id} value={asset.id}>
-                          {asset.name} ({asset.rate}%)
+                  <div className="profile-select-wrapper pt-4 px-4">
+                    <input 
+                      type="text"
+                      className="toss-input-small mb-2"
+                      placeholder="티커 또는 자산명 검색..."
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                    <div className="profile-select">
+                      <select 
+                        className="toss-select"
+                        value={selectedAssetToAdd}
+                        onChange={(e) => setSelectedAssetToAdd(e.target.value)}
+                      >
+                        <option value="" disabled>
+                          {remainingAssets.length > 0 ? "추가할 자산 선택" : "검색 결과 없음"}
                         </option>
-                      ))}
-                    </select>
-                    <button 
-                      onClick={handleAddAsset}
-                      disabled={!selectedAssetToAdd}
-                      className="toss-btn toss-btn-secondary">
-                      <Plus className="" />
-                      추가
-                    </button>
+                        {remainingAssets.map(asset => (
+                          <option key={asset.id} value={asset.id}>
+                            {asset.name} ({asset.rate}%)
+                          </option>
+                        ))}
+                      </select>
+                      <button 
+                        onClick={handleAddAsset}
+                        disabled={!selectedAssetToAdd}
+                        className="toss-btn toss-btn-secondary">
+                        <Plus className="" />
+                        추가
+                      </button>
+                    </div>
                   </div>
                 </div>
                 <div className="profile-main card-section">

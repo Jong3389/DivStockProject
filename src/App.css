@@ -251,10 +251,10 @@ input[type="checkbox"] {
 /* 11. 필터 및 추가 UI 스타일 */
 .filter-container {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
   justify-content: flex-start;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .filter-item {
@@ -262,6 +262,14 @@ input[type="checkbox"] {
   align-items: center;
   gap: 6px;
   user-select: none;
+  background: #f2f4f6;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.filter-item:hover {
+  background: #e5e8eb;
 }
 
 .filter-label {
@@ -288,6 +296,72 @@ input[type="checkbox"] {
   background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23B0B8C1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 16px center;
+  cursor: pointer;
+}
+
+.toss-input-small {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid #e5e8eb;
+  background-color: #f9fafb;
+  font-size: 15px;
+  color: #191f28;
+  transition: all 0.2s;
+  outline: none;
+}
+
+.toss-input-small:focus {
+  background-color: #ffffff;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.mb-2 {
+  margin-bottom: 8px;
+}
+
+/* 토스 스타일 버튼 */
+.toss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.toss-btn-primary {
+  background-color: var(--primary-blue);
+  color: #ffffff;
+}
+
+.toss-btn-primary:hover {
+  background-color: #1d4ed8;
+}
+
+.toss-btn-secondary {
+  background-color: #f2f4f6;
+  color: #4e5968;
+}
+
+.toss-btn-secondary:hover {
+  background: #e5e8eb;
+}
+
+.toss-btn-large {
+  padding: 16px 32px;
+  font-size: 18px;
+  width: 100%;
+}
+
+.toss-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* 강조용 배지 스타일 */
