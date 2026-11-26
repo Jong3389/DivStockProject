@@ -54,6 +54,7 @@ export default function DividendCalculator() {
   // --- 결과 상태 관리 (Result State) ---
   const [results, setResults] = useState<any[]>([]); // 시뮬레이션 결과 데이터
   const [isCalculated, setIsCalculated] = useState(false); // 계산 수행 여부
+  const [portfolioYield, setPortfolioYield] = useState(0); // 포트폴리오 연배당률
 
   // 필터링 및 아직 추가되지 않은 자산 목록
   const remainingAssets = ASSET_DATA.filter(asset => {
@@ -144,11 +145,14 @@ export default function DividendCalculator() {
       return sum + ((asset?.rate || 0) * (p.weight / 100));
     }, 0);
 
+    setPortfolioYield(weightedRate);
+
     const annualRate = weightedRate / 100;
     const monthlyRate = annualRate / 12;
 
     let currentAsset = principal;
-    let totalDividends = 0;
+    let totalGrossDividends = 0;
+    let totalTax = 0;
     const simulationResult = [];
 
     // 설정된 기간(duration) 동안 시뮬레이션 루프
@@ -165,7 +169,9 @@ export default function DividendCalculator() {
         
         yearlyGrossDividend += monthlyGrossDividend;
         yearlyTax += monthlyTax;
-        totalDividends += monthlyNetDividend;
+        
+        totalGrossDividends += monthlyNetDividend;
+        totalTax += monthlyTax;
 
         if (isReinvest) {
           currentAsset += monthlyNetDividend; // 세후 배당금 재투자
@@ -175,10 +181,11 @@ export default function DividendCalculator() {
       simulationResult.push({
         year: `${year}년차`,
         총자산: Math.round(currentAsset),
-        누적배당금: Math.round(totalDividends),
         당해배당금: Math.round(yearlyGrossDividend),
         당해세금: Math.round(yearlyTax),
-        당해세후배당금: Math.round(yearlyGrossDividend - yearlyTax)
+        당해세후배당금: Math.round(yearlyGrossDividend - yearlyTax),
+        누적세금: Math.round(totalTax),
+        누적배당금: Math.round(totalGrossDividends)
       });
     }
 
@@ -188,6 +195,11 @@ export default function DividendCalculator() {
 
   // 최종 결과 (마지막 연도 데이터)
   const finalData = results.length > 0 ? results[results.length - 1] : null;
+
+  // 총 투자 원금 계산
+  const totalInvestedPrincipal = principal + (monthlyAddition * 12 * duration);
+  // 자산 수익률 계산
+  const totalReturnRate = finalData ? ((finalData.총자산 - totalInvestedPrincipal) / totalInvestedPrincipal) * 100 : 0;
 
   /**
    * 포트폴리오 리스크 및 비중을 분석하여 투자 성향 반환
@@ -559,20 +571,33 @@ export default function DividendCalculator() {
             </div>
           ) : (
             <>
-              {/* 주요 지표 요약 위젯 */}
-              <div className="">
-                <div className="bg-blue-600 p-6 rounded-xl">
-                  <p className="">{duration}년 후 예상 총 자산</p>
-                  <h3 className="">{finalData?.총자산.toLocaleString()} 만원</h3>
+              {/* 주요 지표 요약 그리드 (6가지 지표) */}
+              <div className="summary-grid">
+                <div className="summary-card">
+                  <p className="summary-label">총 투자원금</p>
+                  <h3 className="summary-value">{totalInvestedPrincipal.toLocaleString()} 만원</h3>
                 </div>
-                <div className="p-6 rounded-xl">
-                  <p className="">{duration}년 차 연간 수령 배당금 (세전)</p>
-                  <h3 className="">{finalData?.당해배당금.toLocaleString()} 만원</h3>
-                  <div className="flex flex-column gap-1 mt-1 opacity-80" style={{ fontSize: '0.9rem' }}>
-                    <span>세후: {finalData?.당해세후배당금.toLocaleString()} 만원</span>
-                    <span>세금: {finalData?.당해세금.toLocaleString()} 만원</span>
-                  </div>
-                  <p className="mt-2 font-bold">월 평균 세후 {(finalData ? Math.round(finalData.당해세후배당금 / 12) : 0).toLocaleString()} 만원</p>
+                <div className="summary-card highlight-blue">
+                  <p className="summary-label">예상 결과</p>
+                  <h3 className="summary-value">{finalData?.총자산.toLocaleString()} 만원</h3>
+                </div>
+                <div className="summary-card">
+                  <p className="summary-label">자산 수익률</p>
+                  <h3 className={`summary-value ${totalReturnRate >= 0 ? 'text-blue' : 'text-red'}`}>
+                    {totalReturnRate.toFixed(1)}%
+                  </h3>
+                </div>
+                <div className="summary-card">
+                  <p className="summary-label">누적 배당소득세</p>
+                  <h3 className="summary-value" style={{ color: '#f04452' }}>{finalData?.누적세금.toLocaleString()} 만원</h3>
+                </div>
+                <div className="summary-card">
+                  <p className="summary-label">누적 배당금(세후)</p>
+                  <h3 className="summary-value">{finalData?.누적배당금.toLocaleString()} 만원</h3>
+                </div>
+                <div className="summary-card">
+                  <p className="summary-label">연배당률</p>
+                  <h3 className="summary-value">{portfolioYield.toFixed(2)}%</h3>
                 </div>
               </div>
 

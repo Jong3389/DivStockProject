@@ -536,12 +536,73 @@ input[type="checkbox"] {
   text-align: left;
 }
 
-.toss-table-title {
-  font-size: 18px;
+/* 14. 요약 지표 그리드 및 카드 스타일 */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.summary-card {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid #f2f4f6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.summary-card.highlight-blue {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  border: none;
+}
+
+.summary-card.highlight-blue .summary-label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.summary-card.highlight-blue .summary-value {
+  color: #ffffff;
+}
+
+.summary-label {
+  font-size: 14px;
+  color: #8b95a1;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.summary-value {
+  font-size: 20px;
   font-weight: 700;
   color: #191f28;
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  margin: 0;
+}
+
+.text-blue {
+  color: #2563eb !important;
+}
+
+.text-red {
+  color: #f04452 !important;
 }
