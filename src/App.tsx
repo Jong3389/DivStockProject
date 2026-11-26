@@ -36,16 +36,29 @@ export default function DividendCalculator() {
   // 추가할 자산 선택 상태
   const [selectedAssetToAdd, setSelectedAssetToAdd] = useState<string>('');
 
+  // 배당 수익률 필터 상태 (리스크 구간별)
+  const [yieldFilters, setYieldFilters] = useState({
+    general: true,   // 일반 배당
+    high: true,      // 고배당
+    veryHigh: true   // 초고배당
+  });
+
   const [isReinvest, setIsReinvest] = useState(true); // 배당금 재투자 여부
 
   // --- 결과 상태 관리 (Result State) ---
   const [results, setResults] = useState<any[]>([]); // 시뮬레이션 결과 데이터
   const [isCalculated, setIsCalculated] = useState(false); // 계산 수행 여부
 
-  // 아직 추가되지 않은 자산 목록
-  const remainingAssets = ASSET_DATA.filter(
-    asset => !portfolio.find(p => p.assetId === asset.id)
-  );
+  // 필터링 및 아직 추가되지 않은 자산 목록
+  const remainingAssets = ASSET_DATA.filter(asset => {
+    // 이미 포트폴리오에 있는 자산 제외
+    if (portfolio.find(p => p.assetId === asset.id)) return false;
+
+    // 수익률 기준 필터링
+    if (asset.rate < 5) return yieldFilters.general;
+    else if (asset.rate < 10) return yieldFilters.high;
+    return yieldFilters.veryHigh;
+  });
 
   /**
    * 포트폴리오에 자산 추가
@@ -55,6 +68,14 @@ export default function DividendCalculator() {
       setPortfolio([...portfolio, { assetId: selectedAssetToAdd, weight: 0 }]);
       setSelectedAssetToAdd(''); // 추가 후 선택 초기화
     }
+  };
+
+  /**
+   * 필터 체크박스 핸들러
+   */
+  const handleFilterChange = (key: keyof typeof yieldFilters) => {
+    setYieldFilters(prev => ({ ...prev, [key]: !prev[key] }));
+    setSelectedAssetToAdd(''); // 필터 변경 시 현재 선택 초기화
   };
 
   /**
@@ -185,6 +206,38 @@ export default function DividendCalculator() {
               <div className="">
                 <div className="p-6">
                   <label className="px-4">포트폴리오 구성</label>
+                  
+                  {/* 수익률 필터 체크박스 (Risk/Yield Filtering) */}
+                  <div className="filter-container pt-4 px-4">
+                    <label className="filter-item cursor-pointer">
+                      <input 
+                        type="checkbox" 
+                        className="toss-checkbox"
+                        checked={yieldFilters.general}
+                        onChange={() => handleFilterChange('general')}
+                      />
+                      <span className="filter-label">일반 배당</span>
+                    </label>
+                    <label className="filter-item cursor-pointer">
+                      <input 
+                        type="checkbox" 
+                        className="toss-checkbox"
+                        checked={yieldFilters.high}
+                        onChange={() => handleFilterChange('high')}
+                      />
+                      <span className="filter-label">고배당</span>
+                    </label>
+                    <label className="filter-item cursor-pointer">
+                      <input 
+                        type="checkbox" 
+                        className="toss-checkbox"
+                        checked={yieldFilters.veryHigh}
+                        onChange={() => handleFilterChange('veryHigh')}
+                      />
+                      <span className="filter-label">초고배당</span>
+                    </label>
+                  </div>
+
                   <div className="profile-select pt-4 px-4">
                     <select 
                       className="toss-select"

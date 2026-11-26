@@ -3,7 +3,7 @@
   "assets": {
     "SGOV": {
       "ticker": "SGOV",
-      "name": "미국 초단기 국채 통합 (SGOV/BIL/SHV/USFR/TFLO)",
+      "name": "미국 초단기 국채 통합",
       "type": "ETF",
       "tier": "SHORT_TERM_BOND",
       "risk": "VERY_LOW",
@@ -153,6 +153,3417 @@
       "risk": "LOW",
       "annualYield": 4.43,
       "payFrequency": 12
+    },
+    "BAM": {
+      "ticker": "BAM",
+      "name": "Brookfield Asset Management Inc",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.86,
+      "payFrequency": 4
+    },
+    "BBD": {
+      "ticker": "BBD",
+      "name": "Banco Bradesco Sa",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 9.59,
+      "payFrequency": 13
+    },
+    "BBEU": {
+      "ticker": "BBEU",
+      "name": "JPMorgan BetaBuilders Europe ET",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.01,
+      "payFrequency": 4
+    },
+    "BBY": {
+      "ticker": "BBY",
+      "name": "Best Buy Co., Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.74,
+      "payFrequency": 4
+    },
+    "BCE": {
+      "ticker": "BCE",
+      "name": "BCE, Inc.",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.53,
+      "payFrequency": 4
+    },
+    "BEN": {
+      "ticker": "BEN",
+      "name": "Franklin Templeton, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.93,
+      "payFrequency": 4
+    },
+    "BG": {
+      "ticker": "BG",
+      "name": "Bunge Limited",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.27,
+      "payFrequency": 4
+    },
+    "BILS": {
+      "ticker": "BILS",
+      "name": "State Street SPDR Bloomberg 3-1",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.67,
+      "payFrequency": 12
+    },
+    "BINC": {
+      "ticker": "BINC",
+      "name": "iShares Flexible Income Active ",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.75,
+      "payFrequency": 12
+    },
+    "BITO": {
+      "ticker": "BITO",
+      "name": "ProShares Bitcoin ETF",
+      "type": "ETF",
+      "tier": "ULTRA_HIGH_DIVIDEND",
+      "risk": "HIGH",
+      "annualYield": 24.13,
+      "payFrequency": 12
+    },
+    "BITX": {
+      "ticker": "BITX",
+      "name": "2x Bitcoin ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 9.31,
+      "payFrequency": 13
+    },
+    "BIV": {
+      "ticker": "BIV",
+      "name": "Vanguard Intermediate-Term Bond",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.43,
+      "payFrequency": 12
+    },
+    "BIZD": {
+      "ticker": "BIZD",
+      "name": "VanEck BDC Income ETF",
+      "type": "ETF",
+      "tier": "ULTRA_HIGH_DIVIDEND",
+      "risk": "HIGH",
+      "annualYield": 12.62,
+      "payFrequency": 4
+    },
+    "BKLN": {
+      "ticker": "BKLN",
+      "name": "Invesco Senior Loan ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.4,
+      "payFrequency": 12
+    },
+    "BLV": {
+      "ticker": "BLV",
+      "name": "Vanguard Long-Term Bond ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.05,
+      "payFrequency": 12
+    },
+    "BMY": {
+      "ticker": "BMY",
+      "name": "Bristol-Myers Squibb Company",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.09,
+      "payFrequency": 4
+    },
+    "BND": {
+      "ticker": "BND",
+      "name": "Vanguard Total Bond Market ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.11,
+      "payFrequency": 12
+    },
+    "BNDX": {
+      "ticker": "BNDX",
+      "name": "Vanguard Total International Bo",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.64,
+      "payFrequency": 12
+    },
+    "BOND": {
+      "ticker": "BOND",
+      "name": "PIMCO Active Bond Exchange-Trad",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.33,
+      "payFrequency": 12
+    },
+    "BP": {
+      "ticker": "BP",
+      "name": "BP p.l.c.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.83,
+      "payFrequency": 4
+    },
+    "BSCQ": {
+      "ticker": "BSCQ",
+      "name": "Invesco BulletShares 2026 Corpo",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.03,
+      "payFrequency": 13
+    },
+    "BSCR": {
+      "ticker": "BSCR",
+      "name": "Invesco BulletShares 2027 Corpo",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.25,
+      "payFrequency": 13
+    },
+    "BSCS": {
+      "ticker": "BSCS",
+      "name": "Invesco BulletShares 2028 Corpo",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.45,
+      "payFrequency": 13
+    },
+    "BSCT": {
+      "ticker": "BSCT",
+      "name": "Invesco BulletShares 2029 Corpo",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.56,
+      "payFrequency": 13
+    },
+    "BSCU": {
+      "ticker": "BSCU",
+      "name": "Invesco BulletShares 2030 Corpo",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.67,
+      "payFrequency": 13
+    },
+    "BSCV": {
+      "ticker": "BSCV",
+      "name": "Invesco BulletShares 2031 Corpo",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.81,
+      "payFrequency": 13
+    },
+    "BSCW": {
+      "ticker": "BSCW",
+      "name": "Invesco BulletShares 2032 Corpo",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.94,
+      "payFrequency": 13
+    },
+    "BSCX": {
+      "ticker": "BSCX",
+      "name": "Invesco BulletShares 2033 Corpo",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.05,
+      "payFrequency": 13
+    },
+    "BSV": {
+      "ticker": "BSV",
+      "name": "Vanguard Short-Term Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.08,
+      "payFrequency": 12
+    },
+    "BTI": {
+      "ticker": "BTI",
+      "name": "British American Tobacco  Indus",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.53,
+      "payFrequency": 4
+    },
+    "BUYW": {
+      "ticker": "BUYW",
+      "name": "Main BuyWrite ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.95,
+      "payFrequency": 12
+    },
+    "BX": {
+      "ticker": "BX",
+      "name": "Blackstone Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.25,
+      "payFrequency": 4
+    },
+    "BXP": {
+      "ticker": "BXP",
+      "name": "BXP, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.37,
+      "payFrequency": 4
+    },
+    "CCI": {
+      "ticker": "CCI",
+      "name": "Crown Castle Inc.",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.08,
+      "payFrequency": 4
+    },
+    "CFG": {
+      "ticker": "CFG",
+      "name": "Citizens Financial Group, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.37,
+      "payFrequency": 4
+    },
+    "CG": {
+      "ticker": "CG",
+      "name": "The Carlyle Group Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.55,
+      "payFrequency": 4
+    },
+    "CGCB": {
+      "ticker": "CGCB",
+      "name": "Capital Group Core Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.29,
+      "payFrequency": 11
+    },
+    "CGCP": {
+      "ticker": "CGCP",
+      "name": "Capital Group Core Plus Income ",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.13,
+      "payFrequency": 11
+    },
+    "CGHM": {
+      "ticker": "CGHM",
+      "name": "Capital Group Municipal High-In",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.34,
+      "payFrequency": 11
+    },
+    "CGMS": {
+      "ticker": "CGMS",
+      "name": "Capital Group U.S. Multi-Sector",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.08,
+      "payFrequency": 11
+    },
+    "CGMU": {
+      "ticker": "CGMU",
+      "name": "Capital Group Municipal Income ",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.43,
+      "payFrequency": 11
+    },
+    "CGSD": {
+      "ticker": "CGSD",
+      "name": "Capital Group Short Duration In",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.43,
+      "payFrequency": 11
+    },
+    "CHPY": {
+      "ticker": "CHPY",
+      "name": "YieldMax Semiconductor Portfoli",
+      "type": "ETF",
+      "tier": "ULTRA_HIGH_DIVIDEND",
+      "risk": "HIGH",
+      "annualYield": 22.48,
+      "payFrequency": 54
+    },
+    "CIB": {
+      "ticker": "CIB",
+      "name": "Grupo Cibest S.A.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.83,
+      "payFrequency": 4
+    },
+    "CLIP": {
+      "ticker": "CLIP",
+      "name": "Global X 1-3 Month T-Bill ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.72,
+      "payFrequency": 12
+    },
+    "CLOA": {
+      "ticker": "CLOA",
+      "name": "iShares AAA CLO Active ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.77,
+      "payFrequency": 12
+    },
+    "CLOI": {
+      "ticker": "CLOI",
+      "name": "VanEck CLO ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.08,
+      "payFrequency": 12
+    },
+    "CLX": {
+      "ticker": "CLX",
+      "name": "Clorox Company (The)",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.51,
+      "payFrequency": 4
+    },
+    "CMCSA": {
+      "ticker": "CMCSA",
+      "name": "Comcast Corporation",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.13,
+      "payFrequency": 4
+    },
+    "CMF": {
+      "ticker": "CMF",
+      "name": "iShares California Muni Bond ET",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.03,
+      "payFrequency": 12
+    },
+    "CMS": {
+      "ticker": "CMS",
+      "name": "CMS Energy Corporation",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.18,
+      "payFrequency": 4
+    },
+    "CNA": {
+      "ticker": "CNA",
+      "name": "CNA Financial Corporation",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.92,
+      "payFrequency": 4
+    },
+    "CRUX": {
+      "ticker": "CRUX",
+      "name": "Columbia Core Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.28,
+      "payFrequency": 8
+    },
+    "CSHI": {
+      "ticker": "CSHI",
+      "name": "NEOS Enhanced Income 1-3 Month ",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.81,
+      "payFrequency": 13
+    },
+    "CTA": {
+      "ticker": "CTA",
+      "name": "Simplify Managed Futures Strate",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.15,
+      "payFrequency": 13
+    },
+    "CUBE": {
+      "ticker": "CUBE",
+      "name": "CubeSmart",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.66,
+      "payFrequency": 4
+    },
+    "CVS": {
+      "ticker": "CVS",
+      "name": "CVS Health Corporation",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.28,
+      "payFrequency": 4
+    },
+    "CVX": {
+      "ticker": "CVX",
+      "name": "Chevron Corporation",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.38,
+      "payFrequency": 4
+    },
+    "D": {
+      "ticker": "D",
+      "name": "Dominion Energy, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.93,
+      "payFrequency": 4
+    },
+    "DBMF": {
+      "ticker": "DBMF",
+      "name": "iMGP DBi Managed Futures Strate",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.88,
+      "payFrequency": 4
+    },
+    "DFCF": {
+      "ticker": "DFCF",
+      "name": "Dimensional Core Fixed Income E",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.49,
+      "payFrequency": 12
+    },
+    "DFGR": {
+      "ticker": "DFGR",
+      "name": "Dimensional Global Real Estate ",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.96,
+      "payFrequency": 4
+    },
+    "DFNM": {
+      "ticker": "DFNM",
+      "name": "Dimensional National Municipal ",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.03,
+      "payFrequency": 12
+    },
+    "DFSD": {
+      "ticker": "DFSD",
+      "name": "Dimensional Short-Duration Fixe",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.51,
+      "payFrequency": 10
+    },
+    "DKS": {
+      "ticker": "DKS",
+      "name": "Dick's Sporting Goods Inc",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.15,
+      "payFrequency": 4
+    },
+    "DOC": {
+      "ticker": "DOC",
+      "name": "Healthpeak Properties, Inc.",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.89,
+      "payFrequency": 12
+    },
+    "DOW": {
+      "ticker": "DOW",
+      "name": "Dow Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.72,
+      "payFrequency": 4
+    },
+    "DTE": {
+      "ticker": "DTE",
+      "name": "DTE Energy Company",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.38,
+      "payFrequency": 4
+    },
+    "DTM": {
+      "ticker": "DTM",
+      "name": "DT Midstream, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.04,
+      "payFrequency": 4
+    },
+    "DUK": {
+      "ticker": "DUK",
+      "name": "Duke Energy Corporation (Holdin",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.29,
+      "payFrequency": 4
+    },
+    "DUSB": {
+      "ticker": "DUSB",
+      "name": "Dimensional Ultrashort Fixed In",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.92,
+      "payFrequency": 12
+    },
+    "DVN": {
+      "ticker": "DVN",
+      "name": "Devon Energy Corporation",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.02,
+      "payFrequency": 4
+    },
+    "DVY": {
+      "ticker": "DVY",
+      "name": "iShares Select Dividend ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.29,
+      "payFrequency": 4
+    },
+    "E": {
+      "ticker": "E",
+      "name": "ENI S.p.A.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.71,
+      "payFrequency": 4
+    },
+    "EAGG": {
+      "ticker": "EAGG",
+      "name": "iShares ESG Aware U.S. Aggregat",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.13,
+      "payFrequency": 12
+    },
+    "EBND": {
+      "ticker": "EBND",
+      "name": "State Street SPDR Bloomberg Eme",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.06,
+      "payFrequency": 12
+    },
+    "EDV": {
+      "ticker": "EDV",
+      "name": "Vanguard Extended Duration Trea",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.39,
+      "payFrequency": 4
+    },
+    "EGP": {
+      "ticker": "EGP",
+      "name": "EastGroup Properties, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.48,
+      "payFrequency": 4
+    },
+    "EIX": {
+      "ticker": "EIX",
+      "name": "Edison International",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.54,
+      "payFrequency": 4
+    },
+    "ELS": {
+      "ticker": "ELS",
+      "name": "Equity Lifestyle Properties, In",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.43,
+      "payFrequency": 4
+    },
+    "EMB": {
+      "ticker": "EMB",
+      "name": "iShares J.P. Morgan USD Emergin",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.37,
+      "payFrequency": 12
+    },
+    "EMLC": {
+      "ticker": "EMLC",
+      "name": "VanEck J. P. Morgan EM Local Cu",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.49,
+      "payFrequency": 12
+    },
+    "ENB": {
+      "ticker": "ENB",
+      "name": "Enbridge Inc",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.79,
+      "payFrequency": 4
+    },
+    "EPD": {
+      "ticker": "EPD",
+      "name": "Enterprise Products Partners L.",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.21,
+      "payFrequency": 4
+    },
+    "EQNR": {
+      "ticker": "EQNR",
+      "name": "Equinor ASA",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.03,
+      "payFrequency": 4
+    },
+    "ES": {
+      "ticker": "ES",
+      "name": "Eversource Energy (D/B/A)",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.34,
+      "payFrequency": 4
+    },
+    "ESS": {
+      "ticker": "ESS",
+      "name": "Essex Property Trust, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.71,
+      "payFrequency": 4
+    },
+    "ET": {
+      "ticker": "ET",
+      "name": "Energy Transfer LP",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 7.28,
+      "payFrequency": 4
+    },
+    "EVRG": {
+      "ticker": "EVRG",
+      "name": "Evergy, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.29,
+      "payFrequency": 5
+    },
+    "EVTR": {
+      "ticker": "EVTR",
+      "name": "Eaton Vance Total Return Bond E",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.05,
+      "payFrequency": 12
+    },
+    "EXR": {
+      "ticker": "EXR",
+      "name": "Extra Space Storage Inc",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.02,
+      "payFrequency": 4
+    },
+    "F": {
+      "ticker": "F",
+      "name": "Ford Motor Company",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.93,
+      "payFrequency": 4
+    },
+    "FALN": {
+      "ticker": "FALN",
+      "name": "iShares Fallen Angels USD Bond ",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.83,
+      "payFrequency": 12
+    },
+    "FBND": {
+      "ticker": "FBND",
+      "name": "Fidelity Total Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.81,
+      "payFrequency": 12
+    },
+    "FDL": {
+      "ticker": "FDL",
+      "name": "First Trust Morningstar ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.6,
+      "payFrequency": 4
+    },
+    "FE": {
+      "ticker": "FE",
+      "name": "FirstEnergy Corp.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.91,
+      "payFrequency": 4
+    },
+    "FENI": {
+      "ticker": "FENI",
+      "name": "Fidelity Enhanced International",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.07,
+      "payFrequency": 4
+    },
+    "FHN": {
+      "ticker": "FHN",
+      "name": "First Horizon Corporation",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.04,
+      "payFrequency": 4
+    },
+    "FIS": {
+      "ticker": "FIS",
+      "name": "Fidelity National Information S",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.37,
+      "payFrequency": 4
+    },
+    "FITB": {
+      "ticker": "FITB",
+      "name": "Fifth Third Bancorp",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.25,
+      "payFrequency": 4
+    },
+    "FIXD": {
+      "ticker": "FIXD",
+      "name": "First Trust Smith Opportunistic",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.83,
+      "payFrequency": 13
+    },
+    "FLCB": {
+      "ticker": "FLCB",
+      "name": "Franklin U.S. Core Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.47,
+      "payFrequency": 12
+    },
+    "FLMI": {
+      "ticker": "FLMI",
+      "name": "Franklin Dynamic Municipal Bond",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.11,
+      "payFrequency": 12
+    },
+    "FLOT": {
+      "ticker": "FLOT",
+      "name": "iShares Floating Rate Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.27,
+      "payFrequency": 12
+    },
+    "FLRN": {
+      "ticker": "FLRN",
+      "name": "State Street SPDR Bloomberg Inv",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.26,
+      "payFrequency": 12
+    },
+    "FLTR": {
+      "ticker": "FLTR",
+      "name": "VanEck IG Floating Rate ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.42,
+      "payFrequency": 12
+    },
+    "FLXR": {
+      "ticker": "FLXR",
+      "name": "TCW Flexible Income ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.3,
+      "payFrequency": 12
+    },
+    "FMB": {
+      "ticker": "FMB",
+      "name": "First Trust Managed Municipal E",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.76,
+      "payFrequency": 13
+    },
+    "FMHI": {
+      "ticker": "FMHI",
+      "name": "First Trust Municipal High Inco",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.55,
+      "payFrequency": 13
+    },
+    "FNF": {
+      "ticker": "FNF",
+      "name": "Fidelity National Financial, In",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.78,
+      "payFrequency": 4
+    },
+    "FPE": {
+      "ticker": "FPE",
+      "name": "First Trust Preferred Securitie",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.36,
+      "payFrequency": 13
+    },
+    "FPEI": {
+      "ticker": "FPEI",
+      "name": "First Trust Institutional Prefe",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.08,
+      "payFrequency": 13
+    },
+    "FSEC": {
+      "ticker": "FSEC",
+      "name": "Fidelity Investment Grade Secur",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.47,
+      "payFrequency": 13
+    },
+    "FSIG": {
+      "ticker": "FSIG",
+      "name": "First Trust Limited Duration In",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.68,
+      "payFrequency": 13
+    },
+    "FTCB": {
+      "ticker": "FTCB",
+      "name": "First Trust Core Investment Gra",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.08,
+      "payFrequency": 13
+    },
+    "FTGC": {
+      "ticker": "FTGC",
+      "name": "First Trust Global Tactical Com",
+      "type": "ETF",
+      "tier": "ULTRA_HIGH_DIVIDEND",
+      "risk": "HIGH",
+      "annualYield": 14.5,
+      "payFrequency": 4
+    },
+    "FTHI": {
+      "ticker": "FTHI",
+      "name": "First Trust BuyWrite Income ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.3,
+      "payFrequency": 13
+    },
+    "FTQI": {
+      "ticker": "FTQI",
+      "name": "First Trust Nasdaq BuyWrite Inc",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 7.75,
+      "payFrequency": 13
+    },
+    "FTS": {
+      "ticker": "FTS",
+      "name": "Fortis Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.14,
+      "payFrequency": 4
+    },
+    "FTSL": {
+      "ticker": "FTSL",
+      "name": "First Trust Senior Loan Fund",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.28,
+      "payFrequency": 13
+    },
+    "FTSM": {
+      "ticker": "FTSM",
+      "name": "First Trust Enhanced Short Matu",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.1,
+      "payFrequency": 12
+    },
+    "GBIL": {
+      "ticker": "GBIL",
+      "name": "Goldman Sachs Access Treasury 0",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.59,
+      "payFrequency": 12
+    },
+    "GCOW": {
+      "ticker": "GCOW",
+      "name": "Pacer Global Cash Cows Dividend",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.79,
+      "payFrequency": 4
+    },
+    "GIS": {
+      "ticker": "GIS",
+      "name": "General Mills, Inc.",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.73,
+      "payFrequency": 4
+    },
+    "GLPI": {
+      "ticker": "GLPI",
+      "name": "Gaming and Leisure Properties, ",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 8.41,
+      "payFrequency": 4
+    },
+    "GOVT": {
+      "ticker": "GOVT",
+      "name": "iShares U.S. Treasury Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.73,
+      "payFrequency": 12
+    },
+    "GPC": {
+      "ticker": "GPC",
+      "name": "Genuine Parts Company",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.43,
+      "payFrequency": 4
+    },
+    "GSK": {
+      "ticker": "GSK",
+      "name": "GSK plc",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.61,
+      "payFrequency": 4
+    },
+    "GSY": {
+      "ticker": "GSY",
+      "name": "Invesco Ultra Short Duration ET",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.21,
+      "payFrequency": 13
+    },
+    "GTO": {
+      "ticker": "GTO",
+      "name": "Invesco Total Return Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.94,
+      "payFrequency": 13
+    },
+    "HBAN": {
+      "ticker": "HBAN",
+      "name": "Huntington Bancshares Incorpora",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.17,
+      "payFrequency": 4
+    },
+    "HDV": {
+      "ticker": "HDV",
+      "name": "iShares Core High Dividend ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.09,
+      "payFrequency": 8
+    },
+    "HFXI": {
+      "ticker": "HFXI",
+      "name": "NYLIM FTSE International Equity",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.2,
+      "payFrequency": 4
+    },
+    "HIMU": {
+      "ticker": "HIMU",
+      "name": "iShares High Yield Muni Active ",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.45,
+      "payFrequency": 12
+    },
+    "HPQ": {
+      "ticker": "HPQ",
+      "name": "HP Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.98,
+      "payFrequency": 4
+    },
+    "HRL": {
+      "ticker": "HRL",
+      "name": "Hormel Foods Corporation",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.11,
+      "payFrequency": 4
+    },
+    "HST": {
+      "ticker": "HST",
+      "name": "Host Hotels & Resorts, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.21,
+      "payFrequency": 4
+    },
+    "HSY": {
+      "ticker": "HSY",
+      "name": "The Hershey Company",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.18,
+      "payFrequency": 4
+    },
+    "HTRB": {
+      "ticker": "HTRB",
+      "name": "Hartford Total Return Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.85,
+      "payFrequency": 12
+    },
+    "HYD": {
+      "ticker": "HYD",
+      "name": "VanEck High Yield Muni ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.51,
+      "payFrequency": 12
+    },
+    "HYG": {
+      "ticker": "HYG",
+      "name": "iShares iBoxx $ High Yield Corp",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.09,
+      "payFrequency": 12
+    },
+    "HYLB": {
+      "ticker": "HYLB",
+      "name": "Xtrackers USD High Yield Corpor",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.74,
+      "payFrequency": 12
+    },
+    "HYMB": {
+      "ticker": "HYMB",
+      "name": "State Street SPDR Nuveen ICE Hi",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.75,
+      "payFrequency": 12
+    },
+    "IAGG": {
+      "ticker": "IAGG",
+      "name": "iShares International Aggregate",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.19,
+      "payFrequency": 5
+    },
+    "IBDR": {
+      "ticker": "IBDR",
+      "name": "iShares iBonds Dec 2026 Term Co",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.03,
+      "payFrequency": 12
+    },
+    "IBDS": {
+      "ticker": "IBDS",
+      "name": "iShares iBonds Dec 2027 Term Co",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.27,
+      "payFrequency": 12
+    },
+    "IBDT": {
+      "ticker": "IBDT",
+      "name": "iShares iBonds Dec 2028 Term Co",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.52,
+      "payFrequency": 12
+    },
+    "IBDU": {
+      "ticker": "IBDU",
+      "name": "iShares iBonds Dec 2029 Term Co",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.67,
+      "payFrequency": 12
+    },
+    "IBDV": {
+      "ticker": "IBDV",
+      "name": "iShares iBonds Dec 2030 Term Co",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.64,
+      "payFrequency": 12
+    },
+    "IBDW": {
+      "ticker": "IBDW",
+      "name": "iShares iBonds Dec 2031 Term Co",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.88,
+      "payFrequency": 12
+    },
+    "IBDX": {
+      "ticker": "IBDX",
+      "name": "iShares iBonds Dec 2032 Term Co",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.92,
+      "payFrequency": 12
+    },
+    "IBTG": {
+      "ticker": "IBTG",
+      "name": "iShares iBonds Dec 2026 Term Tr",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.86,
+      "payFrequency": 12
+    },
+    "IBTH": {
+      "ticker": "IBTH",
+      "name": "iShares iBonds Dec 2027 Term Tr",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.75,
+      "payFrequency": 12
+    },
+    "IBTI": {
+      "ticker": "IBTI",
+      "name": "iShares iBonds Dec 2028 Term Tr",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.76,
+      "payFrequency": 12
+    },
+    "IBTJ": {
+      "ticker": "IBTJ",
+      "name": "iShares iBonds Dec 2029 Term Tr",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.78,
+      "payFrequency": 12
+    },
+    "IBTK": {
+      "ticker": "IBTK",
+      "name": "iShares iBonds Dec 2030 Term Tr",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.79,
+      "payFrequency": 12
+    },
+    "ICSH": {
+      "ticker": "ICSH",
+      "name": "iShares Ultra Short Duration Bo",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.13,
+      "payFrequency": 12
+    },
+    "IDV": {
+      "ticker": "IDV",
+      "name": "iShares International Select Di",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.68,
+      "payFrequency": 4
+    },
+    "IEF": {
+      "ticker": "IEF",
+      "name": "iShares 7-10 Year Treasury Bond",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.05,
+      "payFrequency": 12
+    },
+    "IEI": {
+      "ticker": "IEI",
+      "name": "iShares 3-7 Year Treasury Bond ",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.78,
+      "payFrequency": 12
+    },
+    "IGLB": {
+      "ticker": "IGLB",
+      "name": "iShares 10  Year Investment Gra",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.61,
+      "payFrequency": 12
+    },
+    "IGIB": {
+      "ticker": "IGIB",
+      "name": "iShares 5-10 Year Investment Gr",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.06,
+      "payFrequency": 12
+    },
+    "IGSB": {
+      "ticker": "IGSB",
+      "name": "iShares 1-5 Year Investment Gra",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.66,
+      "payFrequency": 12
+    },
+    "INCM": {
+      "ticker": "INCM",
+      "name": "Franklin Income Focus ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.26,
+      "payFrequency": 12
+    },
+    "INVH": {
+      "ticker": "INVH",
+      "name": "Invitation Homes Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.31,
+      "payFrequency": 4
+    },
+    "IP": {
+      "ticker": "IP",
+      "name": "International Paper Company",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.77,
+      "payFrequency": 4
+    },
+    "IRM": {
+      "ticker": "IRM",
+      "name": "Iron Mountain Incorporated (Del",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.82,
+      "payFrequency": 4
+    },
+    "ISTB": {
+      "ticker": "ISTB",
+      "name": "iShares Core 1-5 Year USD Bond ",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.34,
+      "payFrequency": 12
+    },
+    "ITM": {
+      "ticker": "ITM",
+      "name": "VanEck Intermediate Muni ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.09,
+      "payFrequency": 12
+    },
+    "IUSB": {
+      "ticker": "IUSB",
+      "name": "iShares Core Universal USD Bond",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.32,
+      "payFrequency": 12
+    },
+    "IVZ": {
+      "ticker": "IVZ",
+      "name": "Invesco Ltd",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.06,
+      "payFrequency": 4
+    },
+    "JAAA": {
+      "ticker": "JAAA",
+      "name": "Janus Henderson AAA CLO ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.26,
+      "payFrequency": 12
+    },
+    "JBBB": {
+      "ticker": "JBBB",
+      "name": "Janus Henderson B-BBB CLO ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.84,
+      "payFrequency": 12
+    },
+    "JBND": {
+      "ticker": "JBND",
+      "name": "JPMorgan Active Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.49,
+      "payFrequency": 13
+    },
+    "JCPB": {
+      "ticker": "JCPB",
+      "name": "JPMorgan Core Plus Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.98,
+      "payFrequency": 12
+    },
+    "JEPQ": {
+      "ticker": "JEPQ",
+      "name": "JPMorgan Nasdaq Equity Premium ",
+      "type": "ETF",
+      "tier": "ULTRA_HIGH_DIVIDEND",
+      "risk": "HIGH",
+      "annualYield": 11.96,
+      "payFrequency": 12
+    },
+    "JEPI": {
+      "ticker": "JEPI",
+      "name": "JPMorgan Equity Premium Income ",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 7.93,
+      "payFrequency": 12
+    },
+    "JMBS": {
+      "ticker": "JMBS",
+      "name": "Janus Henderson Mortgage-Backed",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.86,
+      "payFrequency": 12
+    },
+    "JMTG": {
+      "ticker": "JMTG",
+      "name": "JPMorgan Mortgage-Backed Securi",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.46,
+      "payFrequency": 12
+    },
+    "JMUB": {
+      "ticker": "JMUB",
+      "name": "JPMorgan Municipal ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.49,
+      "payFrequency": 12
+    },
+    "JNK": {
+      "ticker": "JNK",
+      "name": "State Street SPDR Bloomberg Hig",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.83,
+      "payFrequency": 12
+    },
+    "JPIB": {
+      "ticker": "JPIB",
+      "name": "JPMorgan International Bond Opp",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.67,
+      "payFrequency": 12
+    },
+    "JPIE": {
+      "ticker": "JPIE",
+      "name": "JPMorgan Income ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.68,
+      "payFrequency": 12
+    },
+    "JPLD": {
+      "ticker": "JPLD",
+      "name": "JPMorgan Limited Duration Bond ",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.32,
+      "payFrequency": 12
+    },
+    "JPST": {
+      "ticker": "JPST",
+      "name": "JPMorgan Ultra-Short Income ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.13,
+      "payFrequency": 12
+    },
+    "KEY": {
+      "ticker": "KEY",
+      "name": "KeyCorp",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.06,
+      "payFrequency": 4
+    },
+    "KHC": {
+      "ticker": "KHC",
+      "name": "The Kraft Heinz Company",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.04,
+      "payFrequency": 4
+    },
+    "KIM": {
+      "ticker": "KIM",
+      "name": "Kimco Realty Corporation (HC)",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.3,
+      "payFrequency": 4
+    },
+    "KMI": {
+      "ticker": "KMI",
+      "name": "Kinder Morgan, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.76,
+      "payFrequency": 4
+    },
+    "KMB": {
+      "ticker": "KMB",
+      "name": "Kimberly-Clark Corporation",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.68,
+      "payFrequency": 4
+    },
+    "KNG": {
+      "ticker": "KNG",
+      "name": "FT Vest S&P 500 Dividend Aristo",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.98,
+      "payFrequency": 13
+    },
+    "LAMR": {
+      "ticker": "LAMR",
+      "name": "Lamar Advertising Company",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.22,
+      "payFrequency": 4
+    },
+    "LMBS": {
+      "ticker": "LMBS",
+      "name": "First Trust Low Duration Opport",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.16,
+      "payFrequency": 13
+    },
+    "LMUB": {
+      "ticker": "LMUB",
+      "name": "iShares Long-Term National Muni",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.03,
+      "payFrequency": 12
+    },
+    "LQD": {
+      "ticker": "LQD",
+      "name": "iShares iBoxx $ Investment Grad",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.85,
+      "payFrequency": 12
+    },
+    "LTPZ": {
+      "ticker": "LTPZ",
+      "name": "Pimco 15  Year U.S. TIPS Index ",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.23,
+      "payFrequency": 8
+    },
+    "LVHI": {
+      "ticker": "LVHI",
+      "name": "Franklin International Low Vola",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.77,
+      "payFrequency": 4
+    },
+    "LVS": {
+      "ticker": "LVS",
+      "name": "Las Vegas Sands Corp.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.02,
+      "payFrequency": 4
+    },
+    "LYB": {
+      "ticker": "LYB",
+      "name": "LyondellBasell Industries NV",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.85,
+      "payFrequency": 4
+    },
+    "MAA": {
+      "ticker": "MAA",
+      "name": "Mid-America Apartment Communiti",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.2,
+      "payFrequency": 4
+    },
+    "MBB": {
+      "ticker": "MBB",
+      "name": "iShares MBS ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.43,
+      "payFrequency": 12
+    },
+    "MCHP": {
+      "ticker": "MCHP",
+      "name": "Microchip Technology Incorporat",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.16,
+      "payFrequency": 5
+    },
+    "MDLZ": {
+      "ticker": "MDLZ",
+      "name": "Mondelez International, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.07,
+      "payFrequency": 4
+    },
+    "MDT": {
+      "ticker": "MDT",
+      "name": "Medtronic plc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.0,
+      "payFrequency": 4
+    },
+    "MFC": {
+      "ticker": "MFC",
+      "name": "Manulife Financial Corporation",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.22,
+      "payFrequency": 4
+    },
+    "MGA": {
+      "ticker": "MGA",
+      "name": "Magna International, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.14,
+      "payFrequency": 4
+    },
+    "MINT": {
+      "ticker": "MINT",
+      "name": "PIMCO Enhanced Short Maturity A",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.08,
+      "payFrequency": 12
+    },
+    "MKC": {
+      "ticker": "MKC",
+      "name": "McCormick & Company, Incorporat",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.09,
+      "payFrequency": 4
+    },
+    "MLPX": {
+      "ticker": "MLPX",
+      "name": "Global X MLP & Energy Infrastru",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.0,
+      "payFrequency": 5
+    },
+    "MMIT": {
+      "ticker": "MMIT",
+      "name": "NYLIM MacKay Muni Intermediate ",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.02,
+      "payFrequency": 12
+    },
+    "MO": {
+      "ticker": "MO",
+      "name": "Altria Group, Inc.",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.82,
+      "payFrequency": 4
+    },
+    "MPLX": {
+      "ticker": "MPLX",
+      "name": "MPLX LP",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 8.61,
+      "payFrequency": 4
+    },
+    "MTB": {
+      "ticker": "MTB",
+      "name": "M&T Bank Corporation",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.34,
+      "payFrequency": 4
+    },
+    "MUB": {
+      "ticker": "MUB",
+      "name": "iShares National Muni Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.29,
+      "payFrequency": 12
+    },
+    "MUNI": {
+      "ticker": "MUNI",
+      "name": "PIMCO Intermediate Municipal Bo",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.36,
+      "payFrequency": 12
+    },
+    "NBSD": {
+      "ticker": "NBSD",
+      "name": "Neuberger Short Duration Income",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.77,
+      "payFrequency": 12
+    },
+    "NEAR": {
+      "ticker": "NEAR",
+      "name": "iShares Short Duration Bond Act",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.48,
+      "payFrequency": 12
+    },
+    "NKE": {
+      "ticker": "NKE",
+      "name": "Nike, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.47,
+      "payFrequency": 4
+    },
+    "NLY": {
+      "ticker": "NLY",
+      "name": "Annaly Capital Management Inc.",
+      "type": "EQUITY",
+      "tier": "ULTRA_HIGH_DIVIDEND",
+      "risk": "HIGH",
+      "annualYield": 16.8,
+      "payFrequency": 4
+    },
+    "NVDY": {
+      "ticker": "NVDY",
+      "name": "YieldMax NVDA Option Income Str",
+      "type": "ETF",
+      "tier": "ULTRA_HIGH_DIVIDEND",
+      "risk": "HIGH",
+      "annualYield": 29.78,
+      "payFrequency": 52
+    },
+    "NYF": {
+      "ticker": "NYF",
+      "name": "iShares New York Muni Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.22,
+      "payFrequency": 12
+    },
+    "O": {
+      "ticker": "O",
+      "name": "Realty Income Corporation",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.46,
+      "payFrequency": 12
+    },
+    "OGE": {
+      "ticker": "OGE",
+      "name": "OGE Energy Corp",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.34,
+      "payFrequency": 4
+    },
+    "OHI": {
+      "ticker": "OHI",
+      "name": "Omega Healthcare Investors, Inc",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.74,
+      "payFrequency": 4
+    },
+    "OKE": {
+      "ticker": "OKE",
+      "name": "ONEOK, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.95,
+      "payFrequency": 4
+    },
+    "OMAH": {
+      "ticker": "OMAH",
+      "name": "VistaShares Target 15 Berkshire",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.04,
+      "payFrequency": 13
+    },
+    "OMC": {
+      "ticker": "OMC",
+      "name": "Omnicom Group Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.53,
+      "payFrequency": 4
+    },
+    "OWL": {
+      "ticker": "OWL",
+      "name": "Blue Owl Capital Inc.",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 9.93,
+      "payFrequency": 4
+    },
+    "PAAA": {
+      "ticker": "PAAA",
+      "name": "PGIM AAA CLO ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.06,
+      "payFrequency": 12
+    },
+    "PAA": {
+      "ticker": "PAA",
+      "name": "Plains All American Pipeline, L",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 7.1,
+      "payFrequency": 4
+    },
+    "PAYX": {
+      "ticker": "PAYX",
+      "name": "Paychex, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.02,
+      "payFrequency": 4
+    },
+    "PEG": {
+      "ticker": "PEG",
+      "name": "Public Service Enterprise Group",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.56,
+      "payFrequency": 4
+    },
+    "PEP": {
+      "ticker": "PEP",
+      "name": "Pepsico, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.11,
+      "payFrequency": 4
+    },
+    "PEY": {
+      "ticker": "PEY",
+      "name": "Invesco High Yield Equity Divid",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.3,
+      "payFrequency": 13
+    },
+    "PFF": {
+      "ticker": "PFF",
+      "name": "iShares Preferred and Income Se",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.73,
+      "payFrequency": 12
+    },
+    "PFE": {
+      "ticker": "PFE",
+      "name": "Pfizer, Inc.",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.04,
+      "payFrequency": 4
+    },
+    "PFFA": {
+      "ticker": "PFFA",
+      "name": "Virtus InfraCap U.S. Preferred ",
+      "type": "ETF",
+      "tier": "ULTRA_HIGH_DIVIDEND",
+      "risk": "HIGH",
+      "annualYield": 11.11,
+      "payFrequency": 12
+    },
+    "PFFD": {
+      "ticker": "PFFD",
+      "name": "Global X U.S. Preferred ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.07,
+      "payFrequency": 12
+    },
+    "PFG": {
+      "ticker": "PFG",
+      "name": "Principal Financial Group Inc",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.12,
+      "payFrequency": 4
+    },
+    "PFXF": {
+      "ticker": "PFXF",
+      "name": "VanEck Preferred Securities ex ",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.35,
+      "payFrequency": 12
+    },
+    "PGX": {
+      "ticker": "PGX",
+      "name": "Invesco Preferred ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.96,
+      "payFrequency": 12
+    },
+    "PLD": {
+      "ticker": "PLD",
+      "name": "Prologis, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.37,
+      "payFrequency": 4
+    },
+    "PM": {
+      "ticker": "PM",
+      "name": "Philip Morris International Inc",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.47,
+      "payFrequency": 4
+    },
+    "PNC": {
+      "ticker": "PNC",
+      "name": "PNC Financial Services Group, I",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.63,
+      "payFrequency": 4
+    },
+    "PNW": {
+      "ticker": "PNW",
+      "name": "Pinnacle West Capital Corporati",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.58,
+      "payFrequency": 4
+    },
+    "PPL": {
+      "ticker": "PPL",
+      "name": "PPL Corporation",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.22,
+      "payFrequency": 4
+    },
+    "PR": {
+      "ticker": "PR",
+      "name": "Permian Resources Corporation",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.0,
+      "payFrequency": 4
+    },
+    "PREF": {
+      "ticker": "PREF",
+      "name": "Principal Spectrum Preferred Se",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.49,
+      "payFrequency": 12
+    },
+    "PRU": {
+      "ticker": "PRU",
+      "name": "Prudential Financial, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.66,
+      "payFrequency": 4
+    },
+    "PSA": {
+      "ticker": "PSA",
+      "name": "Public Storage",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.55,
+      "payFrequency": 4
+    },
+    "PULS": {
+      "ticker": "PULS",
+      "name": "PGIM Ultra Short Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.76,
+      "payFrequency": 12
+    },
+    "PXH": {
+      "ticker": "PXH",
+      "name": "Invesco RAFI Emerging Markets E",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.14,
+      "payFrequency": 4
+    },
+    "PWZ": {
+      "ticker": "PWZ",
+      "name": "Invesco California AMT-Free Mun",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.98,
+      "payFrequency": 12
+    },
+    "PYLD": {
+      "ticker": "PYLD",
+      "name": "PIMCO Multisector Bond Active E",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.06,
+      "payFrequency": 13
+    },
+    "PZA": {
+      "ticker": "PZA",
+      "name": "Invesco National AMT-Free Munic",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.99,
+      "payFrequency": 12
+    },
+    "QSR": {
+      "ticker": "QSR",
+      "name": "Restaurant Brands International",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.39,
+      "payFrequency": 4
+    },
+    "QYLD": {
+      "ticker": "QYLD",
+      "name": "Global X NASDAQ 100 Covered Cal",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.97,
+      "payFrequency": 13
+    },
+    "RDVI": {
+      "ticker": "RDVI",
+      "name": "FT Vest Rising Dividend Achieve",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.88,
+      "payFrequency": 13
+    },
+    "REET": {
+      "ticker": "REET",
+      "name": "iShares Global REIT ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.52,
+      "payFrequency": 4
+    },
+    "REG": {
+      "ticker": "REG",
+      "name": "Regency Centers Corporation",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.24,
+      "payFrequency": 4
+    },
+    "RF": {
+      "ticker": "RF",
+      "name": "Regions Financial Corporation",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.32,
+      "payFrequency": 4
+    },
+    "RSPA": {
+      "ticker": "RSPA",
+      "name": "Invesco S&P 500 Equal Weight In",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 9.19,
+      "payFrequency": 13
+    },
+    "RYLD": {
+      "ticker": "RYLD",
+      "name": "Global X Russell 2000 Covered C",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 7.22,
+      "payFrequency": 12
+    },
+    "SBIL": {
+      "ticker": "SBIL",
+      "name": "Simplify Government Money Marke",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.63,
+      "payFrequency": 13
+    },
+    "SCCR": {
+      "ticker": "SCCR",
+      "name": "Schwab Core Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.61,
+      "payFrequency": 12
+    },
+    "SCHI": {
+      "ticker": "SCHI",
+      "name": "Schwab 5-10 Year Corporate Bond",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.23,
+      "payFrequency": 12
+    },
+    "SCHO": {
+      "ticker": "SCHO",
+      "name": "Schwab Short-Term U.S. Treasury",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.82,
+      "payFrequency": 12
+    },
+    "SCHP": {
+      "ticker": "SCHP",
+      "name": "Schwab U.S. TIPs ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.89,
+      "payFrequency": 10
+    },
+    "SCHR": {
+      "ticker": "SCHR",
+      "name": "Schwab Intermediate-Term U.S. T",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.02,
+      "payFrequency": 12
+    },
+    "SCHY": {
+      "ticker": "SCHY",
+      "name": "Schwab International Dividend E",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.55,
+      "payFrequency": 4
+    },
+    "SCHZ": {
+      "ticker": "SCHZ",
+      "name": "Schwab US Aggregate Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.27,
+      "payFrequency": 12
+    },
+    "SCMB": {
+      "ticker": "SCMB",
+      "name": "Schwab Municipal Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.69,
+      "payFrequency": 12
+    },
+    "SCYB": {
+      "ticker": "SCYB",
+      "name": "Schwab High Yield Bond ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 7.15,
+      "payFrequency": 12
+    },
+    "SDIV": {
+      "ticker": "SDIV",
+      "name": "Global X SuperDividend ETF",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 9.8,
+      "payFrequency": 12
+    },
+    "SGVT": {
+      "ticker": "SGVT",
+      "name": "Schwab Government Money Market ",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.33,
+      "payFrequency": 12
+    },
+    "SHEL": {
+      "ticker": "SHEL",
+      "name": "Shell PLC",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.32,
+      "payFrequency": 4
+    },
+    "SHY": {
+      "ticker": "SHY",
+      "name": "iShares 1-3 Year Treasury Bond ",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.61,
+      "payFrequency": 12
+    },
+    "SHYG": {
+      "ticker": "SHYG",
+      "name": "iShares 0-5 Year High Yield Cor",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 7.17,
+      "payFrequency": 12
+    },
+    "SIRI": {
+      "ticker": "SIRI",
+      "name": "SiriusXM Holdings Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.32,
+      "payFrequency": 4
+    },
+    "SJNK": {
+      "ticker": "SJNK",
+      "name": "State Street SPDR Bloomberg Sho",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 7.18,
+      "payFrequency": 12
+    },
+    "SJM": {
+      "ticker": "SJM",
+      "name": "The J.M. Smucker Company",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.44,
+      "payFrequency": 4
+    },
+    "SKYD": {
+      "ticker": "SKYD",
+      "name": "Skydance Corporation",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.06,
+      "payFrequency": 4
+    },
+    "SLF": {
+      "ticker": "SLF",
+      "name": "Sun Life Financial Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.98,
+      "payFrequency": 4
+    },
+    "SMBS": {
+      "ticker": "SMBS",
+      "name": "Schwab Mortgage-Backed Securiti",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.31,
+      "payFrequency": 12
+    },
+    "SMTH": {
+      "ticker": "SMTH",
+      "name": "ALPS Smith Core Plus Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.44,
+      "payFrequency": 12
+    },
+    "SO": {
+      "ticker": "SO",
+      "name": "Southern Company (The)",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.2,
+      "payFrequency": 4
+    },
+    "SOXS": {
+      "ticker": "SOXS",
+      "name": "Direxion Daily Semiconductor Be",
+      "type": "ETF",
+      "tier": "ULTRA_HIGH_DIVIDEND",
+      "risk": "HIGH",
+      "annualYield": 21.94,
+      "payFrequency": 4
+    },
+    "SPAB": {
+      "ticker": "SPAB",
+      "name": "State Street SPDR Portfolio Agg",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.2,
+      "payFrequency": 12
+    },
+    "SPBO": {
+      "ticker": "SPBO",
+      "name": "State Street SPDR Portfolio Cor",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.28,
+      "payFrequency": 12
+    },
+    "SPG": {
+      "ticker": "SPG",
+      "name": "Simon Property Group, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.93,
+      "payFrequency": 4
+    },
+    "SPHD": {
+      "ticker": "SPHD",
+      "name": "Invesco S&P 500 High Dividend L",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.78,
+      "payFrequency": 12
+    },
+    "SPHY": {
+      "ticker": "SPHY",
+      "name": "State Street SPDR Portfolio Hig",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 7.39,
+      "payFrequency": 12
+    },
+    "SPIB": {
+      "ticker": "SPIB",
+      "name": "State Street SPDR Portfolio Int",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.59,
+      "payFrequency": 12
+    },
+    "SPIP": {
+      "ticker": "SPIP",
+      "name": "State Street SPDR Portfolio TIP",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.39,
+      "payFrequency": 10
+    },
+    "SPLB": {
+      "ticker": "SPLB",
+      "name": "State Street SPDR Portfolio Lon",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.75,
+      "payFrequency": 12
+    },
+    "SPMB": {
+      "ticker": "SPMB",
+      "name": "State Street SPDR Portfolio Mor",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.23,
+      "payFrequency": 12
+    },
+    "SPSB": {
+      "ticker": "SPSB",
+      "name": "State Street SPDR Portfolio Sho",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.36,
+      "payFrequency": 12
+    },
+    "SPTI": {
+      "ticker": "SPTI",
+      "name": "State Street SPDR Portfolio Int",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.95,
+      "payFrequency": 12
+    },
+    "SPTL": {
+      "ticker": "SPTL",
+      "name": "State Street SPDR Portfolio Lon",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.38,
+      "payFrequency": 12
+    },
+    "SPTS": {
+      "ticker": "SPTS",
+      "name": "State Street SPDR Portfolio Sho",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.86,
+      "payFrequency": 12
+    },
+    "SPYD": {
+      "ticker": "SPYD",
+      "name": "State Street SPDR Portfolio S&P",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.2,
+      "payFrequency": 4
+    },
+    "SQQQ": {
+      "ticker": "SQQQ",
+      "name": "ProShares UltraPro Short QQQ",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 7.78,
+      "payFrequency": 4
+    },
+    "SRE": {
+      "ticker": "SRE",
+      "name": "DBA Sempra",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.33,
+      "payFrequency": 4
+    },
+    "SRLN": {
+      "ticker": "SRLN",
+      "name": "State Street Blackstone Senior ",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 7.33,
+      "payFrequency": 12
+    },
+    "STIP": {
+      "ticker": "STIP",
+      "name": "iShares 0-5 Year TIPS Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.68,
+      "payFrequency": 8
+    },
+    "SUI": {
+      "ticker": "SUI",
+      "name": "Sun Communities, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.79,
+      "payFrequency": 4
+    },
+    "SUN": {
+      "ticker": "SUN",
+      "name": "Sunoco LP",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.49,
+      "payFrequency": 4
+    },
+    "SUSC": {
+      "ticker": "SUSC",
+      "name": "iShares ESG Aware USD Corporate",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.7,
+      "payFrequency": 12
+    },
+    "SW": {
+      "ticker": "SW",
+      "name": "Smurfit WestRock plc",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.34,
+      "payFrequency": 4
+    },
+    "SWK": {
+      "ticker": "SWK",
+      "name": "Stanley Black & Decker, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.08,
+      "payFrequency": 4
+    },
+    "T": {
+      "ticker": "T",
+      "name": "AT&T Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.83,
+      "payFrequency": 4
+    },
+    "TAFI": {
+      "ticker": "TAFI",
+      "name": "AB Tax-Aware Short Duration Mun",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.13,
+      "payFrequency": 12
+    },
+    "TAFM": {
+      "ticker": "TAFM",
+      "name": "AB Tax-Aware Intermediate Munic",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.74,
+      "payFrequency": 12
+    },
+    "TBLL": {
+      "ticker": "TBLL",
+      "name": "Invesco Short Term Treasury ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.59,
+      "payFrequency": 12
+    },
+    "TBUX": {
+      "ticker": "TBUX",
+      "name": "T. Rowe Price Ultra Short-Term ",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.27,
+      "payFrequency": 13
+    },
+    "TDTF": {
+      "ticker": "TDTF",
+      "name": "Northern Trust iBoxx 5-Year Tar",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.1,
+      "payFrequency": 8
+    },
+    "TDTT": {
+      "ticker": "TDTT",
+      "name": "Northern Trust iBoxx 3-Year Tar",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.84,
+      "payFrequency": 8
+    },
+    "TFC": {
+      "ticker": "TFC",
+      "name": "Truist Financial Corporation",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.34,
+      "payFrequency": 4
+    },
+    "TFI": {
+      "ticker": "TFI",
+      "name": "State Street SPDR Nuveen ICE Mu",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.66,
+      "payFrequency": 12
+    },
+    "TIGO": {
+      "ticker": "TIGO",
+      "name": "Millicom International Cellular",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.79,
+      "payFrequency": 4
+    },
+    "TIP": {
+      "ticker": "TIP",
+      "name": "iShares TIPS Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.41,
+      "payFrequency": 7
+    },
+    "TIPX": {
+      "ticker": "TIPX",
+      "name": "State Street SPDR Bloomberg 1a?",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.04,
+      "payFrequency": 10
+    },
+    "TLH": {
+      "ticker": "TLH",
+      "name": "iShares 10-20 Year Treasury Bon",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.65,
+      "payFrequency": 12
+    },
+    "TLT": {
+      "ticker": "TLT",
+      "name": "iShares 20+ Year Treasury Bond ",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.76,
+      "payFrequency": 12
+    },
+    "TLTW": {
+      "ticker": "TLTW",
+      "name": "iShares TLT Premium Income+ ETF",
+      "type": "ETF",
+      "tier": "ULTRA_HIGH_DIVIDEND",
+      "risk": "HIGH",
+      "annualYield": 11.31,
+      "payFrequency": 12
+    },
+    "TMF": {
+      "ticker": "TMF",
+      "name": "Direxion Daily 20-Yr Treasury B",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.69,
+      "payFrequency": 4
+    },
+    "TOTL": {
+      "ticker": "TOTL",
+      "name": "State Street DoubleLine Total R",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.47,
+      "payFrequency": 12
+    },
+    "TPG": {
+      "ticker": "TPG",
+      "name": "TPG Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.95,
+      "payFrequency": 4
+    },
+    "TROW": {
+      "ticker": "TROW",
+      "name": "T. Rowe Price Group, Inc.",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.02,
+      "payFrequency": 4
+    },
+    "TSLL": {
+      "ticker": "TSLL",
+      "name": "Direxion Daily TSLA Bull 2X ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.29,
+      "payFrequency": 5
+    },
+    "TSN": {
+      "ticker": "TSN",
+      "name": "Tyson Foods, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.27,
+      "payFrequency": 4
+    },
+    "UBND": {
+      "ticker": "UBND",
+      "name": "VictoryShares Core Plus Bond ET",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.03,
+      "payFrequency": 12
+    },
+    "UCON": {
+      "ticker": "UCON",
+      "name": "First Trust Smith Unconstrained",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.77,
+      "payFrequency": 13
+    },
+    "UDR": {
+      "ticker": "UDR",
+      "name": "UDR, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.75,
+      "payFrequency": 7
+    },
+    "UL": {
+      "ticker": "UL",
+      "name": "Unilever PLC",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.12,
+      "payFrequency": 4
+    },
+    "UPS": {
+      "ticker": "UPS",
+      "name": "United Parcel Service, Inc.",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.89,
+      "payFrequency": 4
+    },
+    "USB": {
+      "ticker": "USB",
+      "name": "U.S. Bancorp",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.69,
+      "payFrequency": 4
+    },
+    "USHY": {
+      "ticker": "USHY",
+      "name": "iShares Broad USD High Yield Co",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 7.15,
+      "payFrequency": 12
+    },
+    "USIG": {
+      "ticker": "USIG",
+      "name": "iShares Broad USD Investment Gr",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.92,
+      "payFrequency": 12
+    },
+    "USTB": {
+      "ticker": "USTB",
+      "name": "VictoryShares Short-Term Bond E",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.56,
+      "payFrequency": 12
+    },
+    "VBIL": {
+      "ticker": "VBIL",
+      "name": "Vanguard 0-3 Month Treasury Bil",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.5,
+      "payFrequency": 12
+    },
+    "VCIT": {
+      "ticker": "VCIT",
+      "name": "Vanguard Intermediate-Term Corp",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.01,
+      "payFrequency": 12
+    },
+    "VCLT": {
+      "ticker": "VCLT",
+      "name": "Vanguard Long-Term Corporate Bo",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.84,
+      "payFrequency": 12
+    },
+    "VCRB": {
+      "ticker": "VCRB",
+      "name": "Vanguard Core Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.67,
+      "payFrequency": 12
+    },
+    "VCRM": {
+      "ticker": "VCRM",
+      "name": "Vanguard Core Tax-Exempt Bond E",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.81,
+      "payFrequency": 12
+    },
+    "VCSH": {
+      "ticker": "VCSH",
+      "name": "Vanguard Short-Term Corporate B",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.53,
+      "payFrequency": 12
+    },
+    "VGIT": {
+      "ticker": "VGIT",
+      "name": "Vanguard Intermediate-Term Trea",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.97,
+      "payFrequency": 12
+    },
+    "VGLT": {
+      "ticker": "VGLT",
+      "name": "Vanguard Long-Term Treasury ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.81,
+      "payFrequency": 12
+    },
+    "VGSH": {
+      "ticker": "VGSH",
+      "name": "Vanguard Short-Term Treasury ET",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.76,
+      "payFrequency": 12
+    },
+    "VICI": {
+      "ticker": "VICI",
+      "name": "VICI Properties Inc.",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 7.32,
+      "payFrequency": 4
+    },
+    "VIV": {
+      "ticker": "VIV",
+      "name": "Telefonica Brasil S.A.",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 8.43,
+      "payFrequency": 10
+    },
+    "VMBS": {
+      "ticker": "VMBS",
+      "name": "Vanguard Mortgage-Backed Securi",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.32,
+      "payFrequency": 12
+    },
+    "VMRK": {
+      "ticker": "VMRK",
+      "name": "Vivmark Residential",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.3,
+      "payFrequency": 4
+    },
+    "VNLA": {
+      "ticker": "VNLA",
+      "name": "Janus Henderson Short Duration ",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.11,
+      "payFrequency": 12
+    },
+    "VNOM": {
+      "ticker": "VNOM",
+      "name": "Viper Energy, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.88,
+      "payFrequency": 4
+    },
+    "VNQ": {
+      "ticker": "VNQ",
+      "name": "Vanguard Real Estate ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.63,
+      "payFrequency": 4
+    },
+    "VPLS": {
+      "ticker": "VPLS",
+      "name": "Vanguard Core Plus Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.66,
+      "payFrequency": 12
+    },
+    "VRIG": {
+      "ticker": "VRIG",
+      "name": "Invesco Variable Rate Investmen",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.52,
+      "payFrequency": 13
+    },
+    "VRP": {
+      "ticker": "VRP",
+      "name": "Invesco Variable Rate Preferred",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.92,
+      "payFrequency": 12
+    },
+    "VTEB": {
+      "ticker": "VTEB",
+      "name": "Vanguard Tax-Exempt Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.48,
+      "payFrequency": 12
+    },
+    "VTEC": {
+      "ticker": "VTEC",
+      "name": "Vanguard California Tax-Exempt ",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.22,
+      "payFrequency": 12
+    },
+    "VTEI": {
+      "ticker": "VTEI",
+      "name": "Vanguard Tax-Managed Funds Vang",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.17,
+      "payFrequency": 12
+    },
+    "VTIP": {
+      "ticker": "VTIP",
+      "name": "Vanguard Short-Term Inflation-P",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.8,
+      "payFrequency": 4
+    },
+    "VUSB": {
+      "ticker": "VUSB",
+      "name": "Vanguard Ultra-Short Bond ETF",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.27,
+      "payFrequency": 12
+    },
+    "VWOB": {
+      "ticker": "VWOB",
+      "name": "Vanguard Emerging Markets Gover",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.07,
+      "payFrequency": 12
+    },
+    "VYMI": {
+      "ticker": "VYMI",
+      "name": "Vanguard International High Div",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.68,
+      "payFrequency": 4
+    },
+    "VZ": {
+      "ticker": "VZ",
+      "name": "Verizon Communications Inc.",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.99,
+      "payFrequency": 4
+    },
+    "WEC": {
+      "ticker": "WEC",
+      "name": "WEC Energy Group, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.2,
+      "payFrequency": 4
+    },
+    "WES": {
+      "ticker": "WES",
+      "name": "Western Midstream Partners, LP",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 9.18,
+      "payFrequency": 4
+    },
+    "WMB": {
+      "ticker": "WMB",
+      "name": "Williams Companies, Inc. (The)",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.16,
+      "payFrequency": 4
+    },
+    "WPC": {
+      "ticker": "WPC",
+      "name": "W. P. Carey Inc. REIT",
+      "type": "EQUITY",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.69,
+      "payFrequency": 4
+    },
+    "WSO": {
+      "ticker": "WSO",
+      "name": "Watsco, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.25,
+      "payFrequency": 4
+    },
+    "WTRG": {
+      "ticker": "WTRG",
+      "name": "Essential Utilities, Inc.",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.12,
+      "payFrequency": 4
+    },
+    "WY": {
+      "ticker": "WY",
+      "name": "Weyerhaeuser Company",
+      "type": "EQUITY",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.09,
+      "payFrequency": 4
+    },
+    "XAGG": {
+      "ticker": "XAGG",
+      "name": "Eaton Vance Income Opportunitie",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.89,
+      "payFrequency": 12
+    },
+    "XLRE": {
+      "ticker": "XLRE",
+      "name": "State Street Real Estate Select",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 3.34,
+      "payFrequency": 4
+    },
+    "XTEN": {
+      "ticker": "XTEN",
+      "name": "BondBloxx Bloomberg Ten Year Ta",
+      "type": "ETF",
+      "tier": "GENERAL_DIVIDEND",
+      "risk": "LOW",
+      "annualYield": 4.46,
+      "payFrequency": 12
+    },
+    "XYLD": {
+      "ticker": "XYLD",
+      "name": "Global X S&P 500 Covered Call E",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 6.28,
+      "payFrequency": 12
+    },
+    "ZROZ": {
+      "ticker": "ZROZ",
+      "name": "PIMCO 25  Year Zero Coupon U.S.",
+      "type": "ETF",
+      "tier": "HIGH_DIVIDEND",
+      "risk": "MEDIUM",
+      "annualYield": 5.22,
+      "payFrequency": 4
     }
   }
 }
