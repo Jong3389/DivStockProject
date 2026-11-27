@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 import { ComposedChart, Line, Bar, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { Download, TrendingUp, ShieldCheck, DollarSign, Plus, Trash2, Camera, Calendar } from 'lucide-react';
+import { Download, TrendingUp, ShieldCheck, DollarSign, Plus, Trash2, Calendar } from 'lucide-react';
 import './App.css';
 import dividendData from './assets/dividends.json';
 
