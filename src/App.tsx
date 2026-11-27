@@ -213,6 +213,7 @@ export default function DividendCalculator() {
       const riskValue = asset?.risk === 'low' ? 1 : asset?.risk === 'mid' ? 2 : 3;
       return sum + (riskValue * (p.weight / 100));
     }, 0);
+    console.log(riskScore);
 
     if (riskScore <= 1.5) return 'conservative'; // 안정형
     if (riskScore <= 2.5) return 'balanced';     // 배당성장형
@@ -587,7 +588,7 @@ export default function DividendCalculator() {
                   
                 </div>
                 <div className="summary-card highlight-blue">
-                  <p className="summary-label">총 자산</p>
+                  <p className="summary-label">예상 자산</p>
                   {finalData?.총자산 < 10000 ? (
                     <h3 className="summary-value">{finalData?.총자산.toLocaleString()} 만원</h3>
                   ) : (
@@ -744,7 +745,7 @@ export default function DividendCalculator() {
                         yAxisId="left" 
                         type="monotone" 
                         dataKey="총자산"
-                        name="총 자산"
+                        name="예상 자산"
                         stroke="#2563EB" 
                         strokeWidth={3} 
                         dot={{ r: 4, fill: '#2563EB', strokeWidth: 2, stroke: '#fff' }} 
@@ -766,7 +767,7 @@ export default function DividendCalculator() {
               </div>
               {/* 추천 상품 정보 섹션 */}
               <div className="p-6 rounded-xl">
-                <h2 className="">투자 성향별 추천 상품</h2>
+                <h2 className="">투자 성향 분석</h2>
                 <div className="recommendation-grid">
                   {/* 안정형 카드 */}
                   <div className={`recommend-card ${investmentType === 'conservative' ? 'active-conservative' : ''} hover:border-blue-500 cursor-pointer`}>
@@ -778,7 +779,7 @@ export default function DividendCalculator() {
                     <p className="">원금 손실을 최소화하며 달러 자산과 이자를 확보합니다.</p>
                     <ul>
                       <li>SGOV</li>
-                      <li>TIGER 미국달러단기채</li>
+                      <li>SCHD</li>
                     </ul>
                   </div>
 
@@ -787,12 +788,12 @@ export default function DividendCalculator() {
                     {investmentType === 'balanced' && <span className="toss-badge-active mb-2" style={{backgroundColor: '#e6f4ea', color: '#1e8e3e'}}>나의 성향</span>}
                     <div className="">
                       <TrendingUp className="" />
-                      <h3 className="">배당성장형</h3>
+                      <h3 className="">고배당/현금흐름형</h3>
                     </div>
-                    <p className="">현재 배당률은 낮지만, 장기적으로 배당금과 주가가 함께 상승합니다.</p>
+                    <p className="">당장의 현금흐름(제2의 월급) 창출에 목적을 둡니다.</p>
                     <ul>
-                      <li>SCHD</li>
-                      <li>TIGER 미국배당다우존스</li>
+                      <li>JEPI</li>
+                      <li>리얼티인컴(O)</li>
                     </ul>
                   </div>
 
@@ -801,12 +802,12 @@ export default function DividendCalculator() {
                     {investmentType === 'aggressive' && <span className="toss-badge-active mb-2" style={{backgroundColor: '#f3e8ff', color: '#7e22ce'}}>나의 성향</span>}
                     <div className="">
                       <DollarSign className="" />
-                      <h3 className="">고배당/현금흐름형</h3>
+                      <h3 className="">초고배당/위험형</h3>
                     </div>
-                    <p className="">당장의 현금흐름(제2의 월급) 창출에 목적을 둡니다.</p>
+                    <p className="">배당을 극대화하여 많은 현금흐름 창출하는 것에 목적을 둡니다. 위험성이 높습니다.</p>
                     <ul>
-                      <li>JEPI</li>
-                      <li>리얼티인컴(O)</li>
+                      <li>NVDY</li>
+                      <li>JEPQ</li>
                     </ul>
                   </div>
                 </div>
