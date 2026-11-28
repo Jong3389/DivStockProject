@@ -243,7 +243,7 @@ export default function DividendCalculator() {
    * 차트 이미지를 PNG 파일로 내보내기 (SVG to Canvas 변환 방식)
    * Recharts의 모든 레이어(Area, Bar, Line)와 스타일을 보존하여 캡처합니다.
    */
-  const handleExportImage = () => {
+  /*const handleExportImage = () => {
     if (!chartRef.current) return;
 
     const svgElement = chartRef.current.querySelector('svg');
@@ -261,7 +261,7 @@ export default function DividendCalculator() {
     clonedSvg.setAttribute('viewBox', viewBox);
     
     // 3. 스타일 주입 (모든 레이어가 보이도록 강제 설정 및 폰트 적용)
-    const styleElement = document.createElement('style');
+    /*const styleElement = document.createElement('style');
     styleElement.textContent = `
       svg { background-color: #ffffff; }
       .recharts-cartesian-grid-horizontal line, 
@@ -272,8 +272,7 @@ export default function DividendCalculator() {
       .recharts-line-curve { stroke-opacity: 1 !important; fill: none !important; }
       .recharts-legend-item-text { color: #4e5968 !important; }
       /* 모든 path와 rect가 보이도록 기본 스타일 보강 */
-      path, rect { vector-effect: non-scaling-stroke; }
-    `;
+    /*  path, rect { vector-effect: non-scaling-stroke; }`;
     clonedSvg.insertBefore(styleElement, clonedSvg.firstChild);
 
     // 4. SVG 데이터를 문자열로 직렬화
@@ -321,14 +320,14 @@ export default function DividendCalculator() {
     };
 
     img.src = url;
-  };
+  };*/
 
   return (
     <div className="max-w-6xl-custom">
       {/* 헤더 섹션 */}
       <header className="">
         <h1 className="">주식 배당금 & 채권 이자 계산기</h1>
-        <p className="">복리 재투자 시뮬레이션 및 성향별 포트폴리오 추천</p>
+        <p className="">복리 재투자 시뮬레이션 및 성향 분석</p>
       </header>
 
       <div className="">
@@ -377,7 +376,7 @@ export default function DividendCalculator() {
                     <input 
                       type="text"
                       className="toss-input-small mb-2"
-                      placeholder="티커 또는 자산명 검색..."
+                      placeholder="티커 또는 이름 검색..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                     />
